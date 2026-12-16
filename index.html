@@ -346,6 +346,30 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
 .blk.good::before{content:"3";background:var(--purple-text)}
 .card h3 .blk::before{display:none}
 .note-hint{font-size:.95rem;color:var(--muted);margin-block-start:.8em}
+/* v7: calm course menu */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.index .nav-sec h2{display:flex;justify-content:space-between;align-items:baseline;gap:.5em}
+.sec-count{font-weight:400;font-size:.8125rem;color:var(--muted)}
+.index ul{position:relative}
+.index ul::before{content:"";position:absolute;inset-block:.9rem;inset-inline-start:calc(.6em + 6px);border-inline-start:2px solid #D5DBD7}
+.nav-btn,.nav-off{position:relative;display:flex;align-items:center;gap:.7em;width:100%}
+.nav-btn .t,.nav-off .t{flex:1}
+.nav-btn .code,.nav-off .code{font-size:.75rem;color:var(--muted);font-weight:400;min-width:0}
+.mark{flex:none;position:relative;z-index:1;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid #7A847F;box-sizing:border-box;display:inline-grid;place-items:center}
+.nav-btn.done .mark,.mark.done{background:var(--primary);border-color:var(--primary)}
+.nav-btn.done .mark::after,.mark.done::after{content:"";width:3px;height:6px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.nav-btn[aria-current="page"] .mark,.mark.cur{background:#fff;border:2px solid var(--purple-text)}
+.nav-btn[aria-current="page"] .mark::after,.mark.cur::after{content:"";width:6px;height:6px;border:0;border-radius:50%;background:var(--purple-text);transform:none}
+.nav-btn[aria-current="page"]{background:#fff;box-shadow:none;font-weight:700;color:var(--heading)}
+.nav-btn.done:not([aria-current]) .t{color:var(--muted)}
+.nav-off{font-size:.875rem;padding:.35em .6em;color:#6B6B6B}
+.nav-off .mark{width:8px;height:8px;border:0;background:#BDBDBD;margin-inline:3px}
+.index.hide-off li.off,.index.hide-off .nav-sec.all-off{display:none}
+.nav-foot{margin-block-start:1.6em;border-block-start:1px solid var(--line);padding-block-start:1em}
+.nav-legend{display:flex;flex-wrap:wrap;gap:.4em 1em;font-size:.8125rem;color:var(--muted);margin:0 0 .8em}
+.nav-legend>span{display:inline-flex;align-items:center;gap:.4em}
+.nav-all{font:inherit;font-size:.8125rem;background:none;border:0;padding:0;color:var(--primary-dark);text-decoration:underline;text-underline-offset:.15em;cursor:pointer}
+.nav-all:hover{color:var(--heading)}
 </style>
 </head>
 <body>
@@ -367,45 +391,58 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
 </div>
 
 <div class="layout" id="layout">
-  <nav class="index" id="index" aria-label="Course index">
+  <nav class="index hide-off" id="index" aria-label="Course index">
     <div class="course-title">Beyond Prompting: Copilot at Work</div>
     <div class="course-sub">Awareness &amp; Activation e-learning · about 36 minutes</div>
     <div class="progress" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><span id="progress-fill"></span></div>
     <div class="progress-label" id="progress-label">0 of 8 screens visited</div>
 
-    <h2>Start</h2>
+    <div class="nav-sec">
+    <h2><span>Start</span><span class="sec-count" data-sec-count></span></h2>
     <ul>
-      <li><button class="nav-btn" type="button" data-go="s1"><span class="code">S1</span><span>An extra hour a week</span><span class="tick" data-tick="s1"></span></button></li>
-      <li><span class="nav-off"><span class="code">S2</span><span>What to expect</span><em>not in prototype</em></span></li>
-      <li><span class="nav-off"><span class="code">S3</span><span>Self-assessment</span><em>not in prototype</em></span></li>
+      <li><button class="nav-btn" type="button" data-go="s1"><span class="mark" aria-hidden="true"></span><span class="t">An extra hour a week</span><span class="code">S1</span><span class="sr-only" data-status="s1"></span></button></li>
+      <li class="off"><span class="nav-off"><span class="mark" aria-hidden="true"></span><span class="t">What to expect</span><span class="code">S2</span><span class="sr-only">, not in this prototype</span></span></li>
+      <li class="off"><span class="nav-off"><span class="mark" aria-hidden="true"></span><span class="t">Self-assessment</span><span class="code">S3</span><span class="sr-only">, not in this prototype</span></span></li>
     </ul>
-    <h2>Section 1 · Discover Copilot</h2>
+    </div>
+    <div class="nav-sec">
+    <h2><span>Section 1 · Discover Copilot</span><span class="sec-count" data-sec-count></span></h2>
     <ul>
-      <li><span class="nav-off"><span class="code">S4.1</span><span>Everyday AI</span><em>not in prototype</em></span></li>
-      <li><button class="nav-btn" type="button" data-go="s4-2"><span class="code">S4.2</span><span>Real stories: where's the value?</span><span class="tick" data-tick="s4-2"></span></button></li>
-      <li><button class="nav-btn" type="button" data-go="s4-3"><span class="code">S4.3</span><span>Safe to experiment</span><span class="tick" data-tick="s4-3"></span></button></li>
-      <li><span class="nav-off"><span class="code">S4.4</span><span>Where could Copilot add value?</span><em>not in prototype</em></span></li>
-      <li><span class="nav-off"><span class="code">S4.5</span><span>Recap</span><em>not in prototype</em></span></li>
+      <li class="off"><span class="nav-off"><span class="mark" aria-hidden="true"></span><span class="t">Everyday AI</span><span class="code">S4.1</span><span class="sr-only">, not in this prototype</span></span></li>
+      <li><button class="nav-btn" type="button" data-go="s4-2"><span class="mark" aria-hidden="true"></span><span class="t">Real stories: where's the value?</span><span class="code">S4.2</span><span class="sr-only" data-status="s4-2"></span></button></li>
+      <li><button class="nav-btn" type="button" data-go="s4-3"><span class="mark" aria-hidden="true"></span><span class="t">Safe to experiment</span><span class="code">S4.3</span><span class="sr-only" data-status="s4-3"></span></button></li>
+      <li class="off"><span class="nav-off"><span class="mark" aria-hidden="true"></span><span class="t">Where could Copilot add value?</span><span class="code">S4.4</span><span class="sr-only">, not in this prototype</span></span></li>
+      <li class="off"><span class="nav-off"><span class="mark" aria-hidden="true"></span><span class="t">Recap</span><span class="code">S4.5</span><span class="sr-only">, not in this prototype</span></span></li>
     </ul>
-    <h2>Section 2 · Get started</h2>
+    </div>
+    <div class="nav-sec">
+    <h2><span>Section 2 · Get started</span><span class="sec-count" data-sec-count></span></h2>
     <ul>
-      <li><button class="nav-btn" type="button" data-go="s5-1"><span class="code">S5.1</span><span>Open Copilot</span><span class="tick" data-tick="s5-1"></span></button></li>
-      <li><button class="nav-btn" type="button" data-go="s5-2"><span class="code">S5.2</span><span>How to ask</span><span class="tick" data-tick="s5-2"></span></button></li>
-      <li><button class="nav-btn" type="button" data-go="s5-3"><span class="code">S5.3</span><span>Try it: your first prompt</span><span class="tick" data-tick="s5-3"></span></button></li>
-      <li><button class="nav-btn" type="button" data-go="s5-4"><span class="code">S5.4</span><span>Check before you use it</span><span class="tick" data-tick="s5-4"></span></button></li>
-      <li><span class="nav-off"><span class="code">S5.5</span><span>Recap and reflect</span><em>not in prototype</em></span></li>
+      <li><button class="nav-btn" type="button" data-go="s5-1"><span class="mark" aria-hidden="true"></span><span class="t">Open Copilot</span><span class="code">S5.1</span><span class="sr-only" data-status="s5-1"></span></button></li>
+      <li><button class="nav-btn" type="button" data-go="s5-2"><span class="mark" aria-hidden="true"></span><span class="t">How to ask</span><span class="code">S5.2</span><span class="sr-only" data-status="s5-2"></span></button></li>
+      <li><button class="nav-btn" type="button" data-go="s5-3"><span class="mark" aria-hidden="true"></span><span class="t">Try it: your first prompt</span><span class="code">S5.3</span><span class="sr-only" data-status="s5-3"></span></button></li>
+      <li><button class="nav-btn" type="button" data-go="s5-4"><span class="mark" aria-hidden="true"></span><span class="t">Check before you use it</span><span class="code">S5.4</span><span class="sr-only" data-status="s5-4"></span></button></li>
+      <li class="off"><span class="nav-off"><span class="mark" aria-hidden="true"></span><span class="t">Recap and reflect</span><span class="code">S5.5</span><span class="sr-only">, not in this prototype</span></span></li>
     </ul>
-    <h2>Section 3 · Keep exploring</h2>
+    </div>
+    <div class="nav-sec all-off">
+    <h2><span>Section 3 · Keep exploring</span></h2>
     <ul>
-      <li><span class="nav-off"><span class="code">S6.1</span><span>Help and inspiration</span><em>not in prototype</em></span></li>
-      <li><span class="nav-off"><span class="code">S6.2</span><span>Choose your experiment</span><em>not in prototype</em></span></li>
+      <li class="off"><span class="nav-off"><span class="mark" aria-hidden="true"></span><span class="t">Help and inspiration</span><span class="code">S6.1</span><span class="sr-only">, not in this prototype</span></span></li>
+      <li class="off"><span class="nav-off"><span class="mark" aria-hidden="true"></span><span class="t">Choose your experiment</span><span class="code">S6.2</span><span class="sr-only">, not in this prototype</span></span></li>
     </ul>
-    <h2>Close</h2>
+    </div>
+    <div class="nav-sec">
+    <h2><span>Close</span><span class="sec-count" data-sec-count></span></h2>
     <ul>
-      <li><span class="nav-off"><span class="code">S7</span><span>Final check</span><em>not in prototype</em></span></li>
-      <li><button class="nav-btn" type="button" data-go="s8"><span class="code">S8</span><span>Your next step</span><span class="tick" data-tick="s8"></span></button></li>
+      <li class="off"><span class="nav-off"><span class="mark" aria-hidden="true"></span><span class="t">Final check</span><span class="code">S7</span><span class="sr-only">, not in this prototype</span></span></li>
+      <li><button class="nav-btn" type="button" data-go="s8"><span class="mark" aria-hidden="true"></span><span class="t">Your next step</span><span class="code">S8</span><span class="sr-only" data-status="s8"></span></button></li>
     </ul>
-    <p class="nav-note">Grey items without a link are designed but not built in this prototype.</p>
+    </div>
+    <div class="nav-foot">
+      <p class="nav-legend" aria-hidden="true"><span><span class="mark done"></span>Done</span><span><span class="mark cur"></span>You are here</span><span><span class="mark"></span>Coming up</span></p>
+      <button type="button" class="nav-all" id="toggle-off" aria-pressed="false">Show all 17 screens of the full course</button>
+    </div>
   </nav>
 
   <main id="content" tabindex="-1">
@@ -1149,11 +1186,19 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
     var pct=Math.round(n/ORDER.length*100);
     document.getElementById("progress-fill").style.width=pct+"%";
     document.getElementById("progress").setAttribute("aria-valuenow",pct);
-    document.getElementById("progress-label").textContent=n+" of "+ORDER.length+" screens visited";
-    document.querySelectorAll("[data-tick]").forEach(function(el){
-      var v=visited.indexOf(el.getAttribute("data-tick"))>-1;
-      el.textContent=v?"✓":"";
-      el.setAttribute("aria-label",v?"visited":"");
+    document.getElementById("progress-label").textContent=n+" of "+ORDER.length+" screens done";
+    var cur=current();
+    document.querySelectorAll(".nav-btn").forEach(function(b){
+      var id=b.getAttribute("data-go"),v=visited.indexOf(id)>-1&&id!==cur;
+      b.classList.toggle("done",v);
+      var st=b.querySelector("[data-status]");
+      if(st)st.textContent=id===cur?", you are here":(v?", done":", coming up");
+    });
+    document.querySelectorAll(".nav-sec").forEach(function(sec){
+      var c=sec.querySelector("[data-sec-count]");if(!c)return;
+      var bs=sec.querySelectorAll(".nav-btn"),d=0;
+      bs.forEach(function(b){if(visited.indexOf(b.getAttribute("data-go"))>-1)d++;});
+      c.textContent=d+" of "+bs.length;
     });
   }
   function go(id){if(location.hash==="#"+id){show(id,true);}else{location.hash=id;}}
@@ -1162,6 +1207,12 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
   document.getElementById("prev").addEventListener("click",function(){var i=ORDER.indexOf(current());if(i>0)go(ORDER[i-1]);});
   document.getElementById("next").addEventListener("click",function(){var i=ORDER.indexOf(current());if(i<ORDER.length-1)go(ORDER[i+1]);});
 
+  var tOff=document.getElementById("toggle-off"),idx=document.getElementById("index");
+  tOff.addEventListener("click",function(){
+    var showAll=idx.classList.toggle("hide-off")===false;
+    tOff.setAttribute("aria-pressed",showAll?"true":"false");
+    tOff.textContent=showAll?"Show only the screens in this prototype":"Show all 17 screens of the full course";
+  });
   var layout=document.getElementById("layout"),tm=document.getElementById("toggle-menu");
   function setMenu(hidden){
     layout.classList.toggle("menu-hidden",hidden);
