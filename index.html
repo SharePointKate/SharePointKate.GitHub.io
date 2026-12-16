@@ -539,7 +539,7 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
       </div>
     </details>
   </div>
-  <p><button type="button" class="btn ghost small" data-show="s42-insp">More stories in the Inspiration Guide</button></p>
+  <p><button type="button" class="btn ghost small" data-show="s42-insp" aria-pressed="false">More stories in the Inspiration Guide</button></p>
   <div class="panel" id="s42-insp" data-panel-group="s42-insp"><p class="callout">In the full programme, this button opens the Copilot Inspiration Guide on the Copilot Support Portal.</p></div>
 
   <div class="activity">
@@ -782,7 +782,7 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
   <div class="activity">
     <span class="label">Your turn</span>
     <p class="measure"><b>Open Copilot through your door now.</b> Are you in?</p>
-    <div class="opts"><button type="button" class="btn small" data-show="s51-in">I'm in</button><button type="button" class="btn ghost small" data-show="s51-stuck">I'm stuck</button></div>
+    <div class="opts"><button type="button" class="btn small" data-show="s51-in" aria-pressed="false">I'm in</button><button type="button" class="btn ghost small" data-show="s51-stuck" aria-pressed="false">I'm stuck</button></div>
     <div class="panel" id="s51-in" data-panel-group="s51-status"><p class="fb good show"><span class="verdict">Great!</span>Keep Copilot open next to this screen. You'll need it for the rest of this section.</p></div>
     <div class="panel" id="s51-stuck" data-panel-group="s51-status"><div class="fb mid show"><span class="verdict">Let's fix it</span>
       <ul><li>Check that you're signed in with your <b>work</b> account, not a personal one.</li><li>Close Copilot and open it again. Sometimes there's a temporary outage.</li><li>Try another door, for example the browser.</li><li>Still stuck? <b>Ask a human:</b> post your question in the Copilot community or contact your Copilot trainer.</li></ul></div></div>
@@ -892,7 +892,7 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
     <li><div><h3>Ask one follow-up question</h3><p>For example, ask Copilot to put the items in order of priority.</p></div></li>
   </ol>
 
-  <p><button type="button" class="btn ghost small" data-show="s53-hint">Need a hint?</button></p>
+  <p><button type="button" class="btn ghost small" data-show="s53-hint" aria-pressed="false">Need a hint?</button></p>
   <div class="panel" id="s53-hint" data-panel-group="s53-hint">
     <div class="callout">
       <p><b>Example prompt</b></p>
@@ -924,7 +924,7 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
     <label class="field" for="s53-note">Which prompt worked best for you? Paste or write it here.</label>
     <textarea id="s53-note" data-store="s53-note" placeholder="My best prompt was…"></textarea>
     <p class="status" aria-live="polite" data-saved="s53-note"></p>
-    <p><button type="button" class="btn" data-show="s53-done">Done</button></p>
+    <p><button type="button" class="btn" data-show="s53-done" aria-pressed="false">Done</button></p>
     <div class="panel" id="s53-done" data-panel-group="s53-done"><p class="fb good show"><span class="verdict">Well done: your first prompt!</span>Leave the answer open in Copilot. On the next screen, you'll check how good it actually is.</p></div>
   </div>
 
@@ -1029,7 +1029,7 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
 
   <div class="pilot">Copilot assists. You stay the pilot.</div>
 
-  <p style="text-align:center"><button type="button" class="btn" data-show="s8-signup">Sign up for Foundation Skills</button></p>
+  <p style="text-align:center"><button type="button" class="btn" data-show="s8-signup" aria-pressed="false">Sign up for Foundation Skills</button></p>
   <div class="panel" id="s8-signup" data-panel-group="s8-signup"><p class="callout">In the full programme, this button opens the sign-up page for the next phase: Foundation Skills.</p></div>
 
   <details class="dnotes"><summary>Design notes for the assessor</summary><div class="inner"><dl>
@@ -1058,7 +1058,20 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
   var visited=JSON.parse(store.get("visited")||"[]");
 
   function current(){var h=(location.hash||"").replace("#","");return ORDER.indexOf(h)>-1?h:ORDER[0];}
+  function closeAll(){
+    document.querySelectorAll("details[open]").forEach(function(d){d.open=false;});
+    document.querySelectorAll(".panel.show").forEach(function(p){p.classList.remove("show");});
+    document.querySelectorAll("[data-show]").forEach(function(b){if(b.hasAttribute("aria-pressed")||b.classList.contains("door")||b.closest(".opts"))b.setAttribute("aria-pressed","false");});
+    document.querySelectorAll(".q").forEach(function(q){resetQ(q);});
+    checkGroups();
+  }
+  function resetQ(q){
+    q.querySelectorAll("[data-opt]").forEach(function(b){b.setAttribute("aria-pressed","false");});
+    q.querySelectorAll(".fb").forEach(function(f){f.classList.remove("show","good","bad","mid");var o=f.querySelector(".verdict.auto");if(o)o.remove();});
+    q.removeAttribute("data-answered");
+  }
   function show(id,focus){
+    closeAll();
     document.querySelectorAll(".screen").forEach(function(s){s.classList.toggle("active",s.id===id);});
     document.querySelectorAll(".nav-btn").forEach(function(b){
       if(b.getAttribute("data-go")===id){b.setAttribute("aria-current","page");}else{b.removeAttribute("aria-current");}
@@ -1138,16 +1151,21 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
     var nav=e.target.closest("[data-go]");
     if(nav){go(nav.getAttribute("data-go"));return;}
     var o=e.target.closest("[data-opt]");
-    if(o){answer(o.closest(".q"),o.getAttribute("data-opt"),true);return;}
+    if(o){
+      var qq=o.closest(".q");
+      if(o.getAttribute("aria-pressed")==="true"){resetQ(qq);checkGroups();}
+      else{answer(qq,o.getAttribute("data-opt"),true);}
+      return;
+    }
     var s=e.target.closest("[data-show]");
     if(s){
       var p=document.getElementById(s.getAttribute("data-show"));
       if(!p)return;
+      var wasOpen=p.classList.contains("show");
       var grp=p.getAttribute("data-panel-group");
-      document.querySelectorAll('[data-panel-group="'+grp+'"]').forEach(function(x){if(x!==p)x.classList.remove("show");});
-      p.classList.add("show");
-      var sib=s.parentElement.querySelectorAll(".door");
-      sib.forEach(function(d){d.setAttribute("aria-pressed",d===s?"true":"false");});
+      document.querySelectorAll('[data-panel-group="'+grp+'"]').forEach(function(x){x.classList.remove("show");});
+      if(!wasOpen)p.classList.add("show");
+      s.parentElement.querySelectorAll("[data-show]").forEach(function(d){d.setAttribute("aria-pressed",(d===s&&!wasOpen)?"true":"false");});
       return;
     }
     var c=e.target.closest("[data-copy]");
@@ -1198,7 +1216,7 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
   updateCounters();
 
   /* Restore earlier answers */
-  document.querySelectorAll(".q[data-q]").forEach(function(q){var v=store.get("q-"+q.getAttribute("data-q"));if(v)answer(q,v,false);});
+  /* Earlier quiz answers are not reopened: every screen starts with all panes closed. */
 
   /* Download notes */
   document.getElementById("download-notes").addEventListener("click",function(){
