@@ -335,6 +335,17 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{.index,.proto-bar,.pager{display:none}.layout{display:block}.screen{display:block!important;page-break-after:always}.fb,.after,.panel{display:block}}
+/* v6: feedback round 3 */
+.door{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:.2em;height:100%}
+.door .icon{line-height:1.2;margin-block-end:.2em}
+.door .sub{color:var(--muted);font-size:.95rem}
+.blk{border-block-end:0 !important;text-decoration:none}
+.blk::before{display:inline-block;font-size:.7em;font-weight:700;line-height:1.5em;width:1.5em;text-align:center;border-radius:50%;margin-inline-end:.3em;vertical-align:.1em;color:#fff}
+.blk.what::before{content:"1";background:#1F5FA8}
+.blk.ctx::before{content:"2";background:var(--primary-dark)}
+.blk.good::before{content:"3";background:var(--purple-text)}
+.card h3 .blk::before{display:none}
+.note-hint{font-size:.95rem;color:var(--muted);margin-block-start:.8em}
 </style>
 </head>
 <body>
@@ -634,6 +645,12 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
   </ul>
   <p class="callout warn measure"><svg class="h-ico" aria-hidden="true"><use href="#i-warn"/></svg> <b>And here's the catch:</b> these three promises only apply to your organisation's approved Copilot, signed in with your work account. Other AI tools work very differently. For example, what you type may be used to train their model. <b>No shield?</b> Stop and check before you type anything.</p>
 
+  <h2><svg class="h-ico" aria-hidden="true"><use href="#i-warn"/></svg> Two things to remember about Copilot's output</h2>
+  <div class="two-notes warn-notes">
+    <p><b>The shield protects your data. It doesn't make Copilot right.</b> AI can be wrong while sounding completely confident. That's why you review every answer. You'll learn how in S5.4.</p>
+    <p><b>What you share is no longer private.</b> If you send a Copilot-drafted email to a colleague, it becomes normal work information that they, and their Copilot, can see.</p>
+  </div>
+
   <h2>Try it yourself: is this safe to experiment?</h2>
   <p class="measure">Two short exercises. First, spot the right Copilot. Then decide which ideas are safe to try.</p>
 
@@ -737,11 +754,11 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
       <div class="fb" data-for="no" aria-live="polite">It doesn't have to be a no. HR may be allowed to work with this information, but Emma should check the guidance before she tries it.</div>
     </div>
     <div class="q" data-q="s43-5" data-correct="no">
-      <p class="prompt"><span class="who-tag">Tom, project manager</span>“Paste a client contract into the Copilot app on my personal phone account, so I can summarise it on the train.”</p>
+      <p class="prompt"><span class="who-tag">Tom, project manager</span>“Summarise a client contract on the train, using a free AI chat app I downloaded on my phone.”</p>
       <div class="opts"><button type="button" class="opt" data-opt="fine">✅ Fine to try</button><button type="button" class="opt" data-opt="check">🟠 Check first</button><button type="button" class="opt" data-opt="no">⛔ Not for this experiment</button></div>
-      <div class="fb" data-for="fine" aria-live="polite">Look at the account: a personal account has no shield, so the client contract isn't protected. This fails check 1.</div>
-      <div class="fb" data-for="check" aria-live="polite">It's a clear no as it stands, because a personal account has no shield. In his work Copilot, the same task would be fine.</div>
-      <div class="fb" data-for="no" aria-live="polite">Wrong Copilot. A personal account has no shield, so the client's information isn't protected. The same task in his work Copilot would be fine.</div>
+      <div class="fb" data-for="fine" aria-live="polite">Look at the app, not the phone. A free AI app isn't your organisation's approved Copilot and has no protection shield, so the client contract isn't protected. This fails check 1.</div>
+      <div class="fb" data-for="check" aria-live="polite">It's a clear no as it stands: a free AI app isn't your organisation's approved Copilot. The good news: Tom can do this on his phone. He just needs the Microsoft 365 Copilot app, signed in with his work account.</div>
+      <div class="fb" data-for="no" aria-live="polite">Right: the wrong app, not the wrong phone. A free AI app isn't protected, so the client contract doesn't belong there. Tom can do exactly the same task in the Microsoft 365 Copilot app on his phone, signed in with his work account.</div>
     </div>
     <div class="q" data-q="s43-6" data-correct="no">
       <p class="prompt"><span class="who-tag">Emma, HR advisor</span>“Ask Copilot which of two job applicants we should invite for an interview.”</p>
@@ -752,15 +769,15 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
     </div>
     <div class="after" data-after="s43-sort">
       <div class="callout"><p>Notice the pattern: Copilot itself was rarely the problem. It was about <b>where</b> they used it, <b>what</b> they shared and <b>who</b> made the final decision.</p><p>In the next screen, you'll note one task of your own and check it against these three checks.</p></div>
-      <div class="pilot">Copilot assists. You stay the pilot.</div>
+      <div class="pilot">Copilot assists. You stay in control.</div>
     </div>
   </div>
 
   <details class="dnotes"><summary>Design notes for the assessor</summary><div class="inner"><dl>
     <dt>Outcome</dt><dd>ALO-3 (M1-LO3, M1-LO4) · about 5 minutes</dd>
     <dt>Rationale</dt><dd>One decision framework (three checks) and no comparison with other chatbots. The introduction states the purpose first (we want you to experiment) so the checks feel like permission, not a warning (ARCS confidence). Varied screens train learners to spot the shield even when the screen looks different. The idea sort asks learners to apply the checks, not recall them (Merrill application), with explanatory feedback for every option. The shield cue returns in S5.1 and S7 (spaced retrieval).</dd>
-    <dt>Personas</dt><dd><b>Karin</b> needs detail, clear rules and a predictable structure before she will experiment, so the shield explanation is visible on the screen instead of hidden behind a button. <b>Emma</b> worries about personal data; the exercise draws a clear line between safe and risky use and gives her a realistic HR example. <b>Tom</b> works on the road and on his phone, so his scenario is the personal phone account, the mistake he is most likely to make. <b>Sophie</b> is comfortable experimenting but still learning professional judgement; her example shows that creative tasks are a safe place to start.</dd>
-    <dt>Mayer</dt><dd><b>Signalling:</b> the same large check mark for each of the three checks makes the “check” concept visible, and the exercises are labelled 1 of 2 and 2 of 2. <b>Spatial contiguity:</b> the shield explanation sits directly under the checks it explains, and feedback appears directly under each answer. <b>Coherence (v4):</b> the two notes on handling Copilot's output (sharing it, and checking it) were moved to S5.4. The three checks are about <em>when</em> to use Copilot; handling the output belongs with the review screen. <b>Multimedia:</b> mock-up screens combined with short text. <b>Coherence:</b> one framework, no extra rules. <b>Segmenting:</b> concept, then detail, then two practice exercises.</dd>
+    <dt>Personas</dt><dd><b>Karin</b> needs detail, clear rules and a predictable structure before she will experiment, so the shield explanation is visible on the screen instead of hidden behind a button. <b>Emma</b> worries about personal data; the exercise draws a clear line between safe and risky use and gives her a realistic HR example. <b>Tom</b> works on the road and on his phone and tries out new AI tools, so his scenario is a free AI app on his phone: the mistake he is most likely to make. The feedback makes clear that the phone is not the problem (the Microsoft 365 Copilot mobile app is approved), so learners don't conclude that they can't use Copilot on mobile. <b>Sophie</b> is comfortable experimenting but still learning professional judgement; her example shows that creative tasks are a safe place to start.</dd>
+    <dt>Mayer</dt><dd><b>Signalling:</b> the same large check mark for each of the three checks makes the “check” concept visible, and the exercises are labelled 1 of 2 and 2 of 2. <b>Spatial contiguity:</b> the shield explanation sits directly under the checks it explains, and feedback appears directly under each answer. <b>Spatial contiguity (v6):</b> the two warnings about Copilot's output sit directly under the shield explanation, because they complete it: what the shield does <em>not</em> promise. The amber warning style signals them as cautions, not rules. S5.4 can then focus on one thing, the review checklist (coherence). <b>Multimedia:</b> mock-up screens combined with short text. <b>Coherence:</b> one framework, no extra rules. <b>Segmenting:</b> concept, then detail, then two practice exercises.</dd>
     <dt>Prototype note</dt><dd>The five screens are simplified mock-ups. In production, they are cropped real screenshots with alt text.</dd>
     <dt>Design decision</dt><dd>The instructor-led session said “with the shield, your data is safe”. Self-paced learning has no trainer to add nuance, so this screen separates data protection (check 1) from what is appropriate to share (check 2) and from whether the task suits AI at all (check 3). Check 3 adds a responsible-AI question (should a human do this?) and a competence question (can I validate the answer?).</dd>
   </dl></div></details>
@@ -775,14 +792,14 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
   <h2>Four doors to the same Copilot</h2>
   <p class="measure">Choose the door you'll use most. Each one leads to the same Copilot.</p>
   <div class="doors" role="group" aria-label="Choose a door">
-    <button type="button" class="door" data-show="door-browser" aria-pressed="false"><span class="icon" aria-hidden="true">🌐</span><b>Browser</b><br>On any computer</button>
-    <button type="button" class="door" data-show="door-windows" aria-pressed="false"><span class="icon" aria-hidden="true">🪟</span><b>Windows app</b><br>On your work laptop</button>
-    <button type="button" class="door" data-show="door-mobile" aria-pressed="false"><span class="icon" aria-hidden="true">📱</span><b>Mobile app</b><br>On your phone</button>
-    <button type="button" class="door" data-show="door-office" aria-pressed="false"><span class="icon" aria-hidden="true">🗂️</span><b>Office apps</b><br>Word, Excel, Outlook, Teams…</button>
+    <button type="button" class="door" data-show="door-browser" aria-pressed="false"><span class="icon" aria-hidden="true">🌐</span><b>Browser</b><span class="sub">On any computer</span></button>
+    <button type="button" class="door" data-show="door-windows" aria-pressed="false"><span class="icon" aria-hidden="true">🪟</span><b>Windows app</b><span class="sub">On your work laptop</span></button>
+    <button type="button" class="door" data-show="door-mobile" aria-pressed="false"><span class="icon" aria-hidden="true">📱</span><b>Mobile app</b><span class="sub">On your phone</span></button>
+    <button type="button" class="door" data-show="door-office" aria-pressed="false"><span class="icon" aria-hidden="true">🗂️</span><b>Office apps</b><span class="sub">Word, Excel, Outlook, Teams…</span></button>
   </div>
   <div class="panel" id="door-browser" data-panel-group="doors">
     <div class="video" role="img" aria-label="Placeholder for a 15 to 20 second silent screen recording: opening Copilot in the browser"><span class="play" aria-hidden="true">▶</span><b>Silent screen recording · 18 s</b><small>Prototype placeholder</small></div>
-    <ol class="caption-steps"><li>Open your browser and go to Microsoft 365 Copilot (your organisation's start page links to it).</li><li>Sign in with your work account.</li><li>Look for the protection shield before you type anything.</li></ol>
+    <ol class="caption-steps"><li>Open your browser and go to <a href="https://copilot.microsoft.com" target="_blank" rel="noopener">copilot.microsoft.com</a>.</li><li>Sign in with your work account.</li><li>Look for the protection shield before you type anything.</li></ol>
   </div>
   <div class="panel" id="door-windows" data-panel-group="doors">
     <div class="video" role="img" aria-label="Placeholder for a silent screen recording: opening the Microsoft 365 Copilot app on Windows"><span class="play" aria-hidden="true">▶</span><b>Silent screen recording · 15 s</b><small>Prototype placeholder</small></div>
@@ -803,7 +820,7 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
     <div class="opts"><button type="button" class="btn small" data-show="s51-in" aria-pressed="false">I'm in</button><button type="button" class="btn ghost small" data-show="s51-stuck" aria-pressed="false">I'm stuck</button></div>
     <div class="panel" id="s51-in" data-panel-group="s51-status"><p class="fb good show"><span class="verdict">Great!</span>Keep Copilot open next to this screen. You'll need it for the rest of this section.</p></div>
     <div class="panel" id="s51-stuck" data-panel-group="s51-status"><div class="fb mid show"><span class="verdict">Let's fix it</span>
-      <ul><li>Check that you're signed in with your <b>work</b> account, not a personal one.</li><li>Close Copilot and open it again. Sometimes there's a temporary outage.</li><li>Try another door, for example the browser.</li><li>Still stuck? <b>Ask a human:</b> post your question in the Copilot community or contact your Copilot trainer.</li></ul></div></div>
+      <ul><li>Go straight to <a href="https://copilot.microsoft.com" target="_blank" rel="noopener">copilot.microsoft.com</a> in your browser. That's the quickest way in.</li><li>Check that you're signed in with your <b>work</b> account, not a personal one.</li><li>Close Copilot and open it again. Sometimes there's a temporary outage.</li><li>Try another door, for example the browser.</li><li>Still stuck? <b>Ask a human:</b> post your question in the Copilot community or contact your Copilot trainer.</li></ul></div></div>
   </div>
 
   <h2>Find your way around</h2>
@@ -821,7 +838,7 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
   <ol class="legend">
     <li><span class="mk">1</span><span><b>Protection shield</b>: your data is protected. Always look for it first.</span></li>
     <li><span class="mk">2</span><span><b>Account</b>: make sure it's your work account.</span></li>
-    <li><span class="mk">3</span><span><b>Work IQ button</b>: lets Copilot use your work information, such as emails, chats, meetings and files. <b>It doesn't look like a button</b>, so look carefully.</span></li>
+    <li><span class="mk">3</span><span><b>Work IQ button</b>: lets Copilot use your work information, such as emails, chats, meetings and files. <b>It doesn't look like a button</b>, so look carefully. When the button is crossed out, Work IQ is off. Copilot then only uses information from the internet and the documents you attach to your prompt.</span></li>
     <li><span class="mk">4</span><span><b>Prompt box</b>: where you type your question or request.</span></li>
     <li><span class="mk">5</span><span><b>New chat</b>: start fresh for a new topic.</span></li>
     <li><span class="mk">6</span><span><b>Chat history</b>: go back to an earlier conversation.</span></li>
@@ -839,11 +856,14 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
       <li><label><input type="checkbox" data-store="s51-c6"> I found my chat history</label></li>
     </ul>
     <p class="counter" aria-live="polite" data-counter="s51">0 of 6 found</p>
+    <p class="note-hint"><b>Can't find the Work IQ button?</b> You may not have the Microsoft 365 Copilot licence yet. Ask your IT department to check whether it was assigned to you. You can still complete this course: S5.3 has an assignment that works without it.</p>
   </div>
 
   <details class="dnotes"><summary>Design notes for the assessor</summary><div class="inner"><dl>
     <dt>Outcome</dt><dd>ALO-2 (M2-LO1) · about 4 minutes</dd>
-    <dt>Rationale</dt><dd>Demonstration, then application (Merrill). Silent recordings avoid narration while learners switch windows. The Work IQ button gets an extra highlight because it doesn't look like a button (signalling). “I'm stuck” offers immediate help and a route to a human, which matters for Karin and Emma.</dd>
+    <dt>Rationale</dt><dd>Demonstration, then application (Merrill). Silent recordings avoid narration while learners switch windows. The Work IQ button gets an extra highlight because it doesn't look like a button (signalling). “I'm stuck” starts with the simplest fix, a direct link, and ends with a route to a human.</dd>
+    <dt>Personas</dt><dd><b>Emma</b> gets one clear link as the first step when she is stuck, instead of a list of possible causes. <b>Karin</b> needs a predictable path and human support, so the last tip is always “ask a human”. <b>Tom</b> works on his phone, so the mobile app is a full door, not an afterthought. Everyone can tick off the controls in their own Copilot, which suits <b>Sophie</b>'s learning by doing.</dd>
+    <dt>Mayer</dt><dd><b>Signalling:</b> numbered markers link the screen image to the legend. <b>Spatial contiguity:</b> each door's steps sit directly under its recording. <b>Segmenting:</b> one door at a time; the other panels stay closed. <b>Coherence:</b> licence details change often, so the screen doesn't explain where to see them; it only tells learners to ask IT.</dd>
     <dt>Prototype note</dt><dd>The recordings are placeholders. The annotated screen is a simplified mock-up of the Copilot interface.</dd>
   </dl></div></details>
 </section>
@@ -857,10 +877,10 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
     <p><b>“Can you do the dishes?”</b></p>
     <p>Ask a teenager to do the dishes, and the plates may end up in the dishwasher while the pans stay on the stove. That's not wrong. It's just not what you meant.</p>
     <p>Now try: <i>“Please load the dishwasher, wash the pans by hand and wipe the counter. We have guests at six, so the kitchen needs to look tidy.”</i> Now they know what you want, why it matters, and what “done” looks like.</p>
-    <p style="margin:0"><b>Copilot works the same way.</b></p>
+    <p style="margin:0"><b>Copilot works the same way.</b> Be specific and detailed about what you want it to do. Otherwise, Copilot fills in the gaps itself. You don't need special commands: just use natural language, as if you were asking a colleague.</p>
   </div>
 
-  <h2>Three building blocks</h2>
+  <h2>When you write a prompt, think about…</h2>
   <div class="cards">
     <div class="card"><h3><span class="blk what">1. What you want</span></h3><p>Start with a clear request. <i>Summarise… Write… Explain… Compare… Suggest…</i></p></div>
     <div class="card"><h3><span class="blk ctx">2. The context</span></h3><p>What doesn't Copilot know about you or your situation that it needs in order to help you well?</p></div>
@@ -893,7 +913,10 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
 
   <details class="dnotes"><summary>Design notes for the assessor</summary><div class="inner"><dl>
     <dt>Outcome</dt><dd>ALO-2 (M2-LO2) · about 3 minutes</dd>
-    <dt>Rationale</dt><dd>A familiar analogy lowers the barrier to prompting. Prompts placed next to their results apply spatial contiguity. Several varied examples help new users recognise the pattern, and the coloured labels make the building blocks visible (signalling). Labels use colour <i>and</i> words, never colour alone.</dd>
+    <dt>Rationale</dt><dd>A familiar analogy lowers the barrier to prompting. Prompts placed next to their results apply spatial contiguity. Several varied examples help new users recognise the pattern, and the coloured highlights show the three things to think about (signalling). Highlights use colour <i>and</i> a number, never colour alone. Only links are underlined, so learners never mistake a highlight for a link.</dd>
+    <dt>Design decision (v6)</dt><dd>No named model or “building blocks” here. Foundation Skills introduces the four prompt ingredients; introducing a different three-part model now would create something learners later have to unlearn. At awareness level, learners only need the idea: be specific about what you want.</dd>
+    <dt>Personas</dt><dd><b>Emma</b> gets ready-to-adapt prompts for everyday tasks (email, policy, survey comments). <b>Karin</b> sees a weak and a strong prompt side by side with their results: evidence, not a claim. <b>Tom</b> can skip to the gallery. <b>Sophie</b> recognises herself in the learning-plan example.</dd>
+    <dt>Mayer</dt><dd><b>Spatial contiguity:</b> prompts next to their results. <b>Signalling:</b> colour plus number highlights. <b>Personalisation:</b> the dishes story and “as if you were asking a colleague”. <b>Coherence:</b> no prompt formula at this level.</dd>
     <dt>Prototype note</dt><dd>In production, the dishes story is a 30–40 second narrated illustration. The prototype shows it as text.</dd>
   </dl></div></details>
 </section>
@@ -902,12 +925,12 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
 <section class="screen" id="s5-3" aria-labelledby="s53-title">
   <p class="eyebrow">Section 2 · Get started · S5.3</p>
   <h1 id="s53-title" tabindex="-1">Try it: your first prompt</h1>
-  <p class="lead measure">Let Copilot help you see what's still open in your mail. Keep this screen next to Copilot and follow the steps.</p>
+  <p class="lead measure">Time for a real conversation with Copilot. Let it help you see what's still open in your mail. Keep this screen next to Copilot and follow the steps.</p>
 
   <ol class="steps">
-    <li><div><h3>Check the shield and switch on Work IQ</h3><p>Make sure you see the protection shield, and that Work IQ is on, so Copilot can use your emails.</p></div></li>
-    <li><div><h3>Ask for a summary of your mail with open work</h3><p>Use the three building blocks: what you want, the context and what good looks like.</p></div></li>
-    <li><div><h3>Ask one follow-up question</h3><p>For example, ask Copilot to put the items in order of priority.</p></div></li>
+    <li><div><h3>Check the shield and switch on Work IQ</h3><p>Make sure you see the protection shield. Then switch on Work IQ, so Copilot can use your emails.</p></div></li>
+    <li><div><h3>Ask for a summary of your mail with open work</h3><p>Think about what you want, the context and what a good result looks like.</p></div></li>
+    <li><div><h3>Keep the conversation going</h3><p>Don't stop at the first answer. Ask at least two follow-up questions until the result is what you need. For example: put the items in order of priority, or leave out the newsletters.</p></div></li>
   </ol>
 
   <p><button type="button" class="btn ghost small" data-show="s53-hint" aria-pressed="false">Need a hint?</button></p>
@@ -916,40 +939,53 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
       <p><b>Example prompt</b></p>
       <p class="promptbox-real" id="s53-p1"><span class="blk what">Summarise my emails from the past week that still need an action from me.</span> <span class="blk ctx">I'm planning my week and want to know what's still open.</span> <span class="blk good">Give me a list with the sender, what they need and any deadline.</span></p>
       <div class="copyrow"><button type="button" class="btn small" data-copy="s53-p1">Copy prompt</button><span class="status" aria-live="polite"></span></div>
-      <p><b>Example follow-up</b></p>
+      <p><b>Example follow-up questions</b></p>
       <p class="promptbox-real" id="s53-p2">Put these in order of priority, most urgent first, and tell me why.</p>
       <div class="copyrow"><button type="button" class="btn small" data-copy="s53-p2">Copy follow-up</button><span class="status" aria-live="polite"></span></div>
-      <p style="margin:0">Try adapting the example to your own situation, rather than copying it word for word.</p>
+      <p class="promptbox-real">Leave out newsletters and anything I was only copied in on.</p>
+      <p style="margin:0">Try adapting the examples to your own situation, rather than copying them word for word.</p>
     </div>
   </div>
 
   <details>
-    <summary>No access to your mailbox yet? Use a practice email thread instead</summary>
+    <summary>No Work IQ button? Do this assignment instead</summary>
     <div class="inner">
-      <p class="measure">Prefer not to use your own mail yet, or don't have Work IQ? Copy this fictional email thread, paste it into Copilot and ask for a summary of the open actions.</p>
-      <div id="s53-thread">
-        <div class="mail"><div class="mh"><b>From:</b> Daan (Facilities) · <b>Subject:</b> Room booking for the kick-off</div><div class="mb">Hi Sanne, the large meeting room is free on Thursday 9 or Friday 10 April. Can you let me know which day you prefer by Wednesday? Otherwise I'll release the booking.</div></div>
-        <div class="mail"><div class="mh"><b>From:</b> Priya (Finance) · <b>Subject:</b> Budget overview Q2</div><div class="mb">Hello Sanne, could you send me the updated budget overview for Project Harbour before the end of the month? The template is in the shared folder.</div></div>
-        <div class="mail"><div class="mh"><b>From:</b> Tom (Project lead) · <b>Subject:</b> Re: Supplier delay</div><div class="mb">Thanks for the update. Please draft a short message to the supplier asking for a new delivery date. No rush, but this week would be good.</div></div>
-        <div class="mail"><div class="mh"><b>From:</b> HR Newsletter · <b>Subject:</b> Spring lunch walk</div><div class="mb">Join our spring lunch walk on 15 April! No sign-up needed.</div></div>
-      </div>
-      <div class="copyrow"><button type="button" class="btn small" data-copy="s53-thread">Copy email thread</button><span class="status" aria-live="polite"></span></div>
+      <p class="measure">Without the Microsoft 365 Copilot licence, Copilot can't use your mail, but it can use information from the internet. Ask it for an overview of recent developments in your field, and follow the same three steps.</p>
+      <p class="promptbox-real" id="s53-p3"><span class="blk what">Give me an overview of the three most important developments in [your field] in the past year.</span> <span class="blk ctx">I work as a [your role] and want to discuss them with my team next week.</span> <span class="blk good">For each development, give a two-sentence summary and a link to a source.</span></p>
+      <div class="copyrow"><button type="button" class="btn small" data-copy="s53-p3">Copy prompt</button><span class="status" aria-live="polite"></span></div>
+      <p class="measure" style="margin:0">Replace the words in [brackets] with your own. Then keep the conversation going, for example: “Which of these matters most for my team, and why?”</p>
     </div>
   </details>
 
   <div class="activity">
-    <span class="label">Note this</span>
-    <label class="field" for="s53-note">Which prompt worked best for you? Paste or write it here.</label>
-    <textarea id="s53-note" data-store="s53-note" placeholder="My best prompt was…"></textarea>
+    <span class="label">Look back at your conversation</span>
+    <div class="q" data-q="s53-adjust">
+      <p class="prompt">What did you have to adjust most during the conversation?</p>
+      <div class="opts stack">
+        <button type="button" class="opt" data-opt="a">Copilot misunderstood what I meant</button>
+        <button type="button" class="opt" data-opt="b">Something was missing from the answer</button>
+        <button type="button" class="opt" data-opt="c">The format or length wasn't right</button>
+        <button type="button" class="opt" data-opt="d">Nothing: the first answer was already what I needed</button>
+      </div>
+      <div class="fb" data-for="a" aria-live="polite">That usually means a word or your goal could be read in more than one way. Next time, say more about <b>what you want</b>, and explain any terms that are specific to your work.</div>
+      <div class="fb" data-for="b" aria-live="polite">Copilot didn't know something it needed. Next time, put that <b>context</b> in your first prompt: who it's for, why you need it, or which sources to use.</div>
+      <div class="fb" data-for="c" aria-live="polite">Next time, describe <b>what a good result looks like</b> in your first prompt: a list or a table, a maximum length, a tone.</div>
+      <div class="fb" data-for="d" aria-live="polite">Nice work. Try one more follow-up anyway, for example: “What did you leave out?” You'll learn how Copilot responds when you push back.</div>
+    </div>
+    <label class="field" for="s53-note">What would you add to your first prompt next time, so you need fewer follow-up questions?</label>
+    <textarea id="s53-note" data-store="s53-note" placeholder="Next time, I'll start by telling Copilot…"></textarea>
     <p class="status" aria-live="polite" data-saved="s53-note"></p>
     <p><button type="button" class="btn" data-show="s53-done" aria-pressed="false">Done</button></p>
-    <div class="panel" id="s53-done" data-panel-group="s53-done"><p class="fb good show"><span class="verdict">Well done: your first prompt!</span>Leave the answer open in Copilot. On the next screen, you'll check how good it actually is.</p></div>
+    <div class="panel" id="s53-done" data-panel-group="s53-done"><p class="fb good show"><span class="verdict">Well done: your first Copilot conversation!</span>Leave the answer open in Copilot. It sounds convincing, but is it right? On the next screen, you'll check.</p></div>
   </div>
 
   <details class="dnotes"><summary>Design notes for the assessor</summary><div class="inner"><dl>
     <dt>Outcome</dt><dd>ALO-2 (M2-LO2, M2-LO3) · about 6 minutes</dd>
-    <dt>Rationale</dt><dd>An authentic, instantly useful task that shows Work IQ in action (Merrill application). The hint is a faded worked example: help on demand without taking away the thinking. The steps stay visible as text because narration disappears while learners work.</dd>
-    <dt>Design decision</dt><dd>The practice email thread keeps the activity open to everyone, safe and reproducible, in line with the programme's principle that first practice uses low-risk material. Learners who are ready can use their own mailbox.</dd>
+    <dt>Rationale</dt><dd>An authentic, instantly useful task that shows Work IQ in action (Merrill application). The hint is a faded worked example: help on demand without taking away the thinking. The steps stay visible as text because narration disappears while learners work. Step 3 asks for a real conversation, not a single prompt, because refining through follow-up questions is how Copilot is actually used (M2-LO3).</dd>
+    <dt>Reflection (v6)</dt><dd>The earlier question “Which prompt worked best?” assumed several prompts and mainly collected a prompt. The new reflection asks what learners had to adjust. Each answer links back to one of the three things from S5.2 (what you want, context, what good looks like), so learners discover for themselves what was missing from their first prompt (retrieval and self-explanation). The open question turns that insight into a plan for next time. S5.3 reflects on the <em>process</em> (how did I steer Copilot?); S5.4 evaluates the <em>product</em> (is the answer right?), so the two screens don't overlap. The “Copilot misunderstood” option sets up the expert-term example in S5.4.</dd>
+    <dt>Design decision (v6)</dt><dd>The fallback for learners without Work IQ is no longer a fictional email thread, which felt artificial and doesn't show Copilot's real value. Learners without the licence do an equivalent real task based on internet information, with the same three steps and a prompt that asks for sources, so they can still do the source check in S5.4.</dd>
+    <dt>Personas</dt><dd><b>Emma</b> gets a copyable example and plain steps. <b>Tom</b> is challenged to push back on Copilot (“What did you leave out?”) even when the first answer looks fine. <b>Karin</b> sees that steering and checking stay her job. <b>Sophie</b>, who may stop at the first quick result, is explicitly asked to keep going.</dd>
+    <dt>Mayer</dt><dd><b>Segmenting:</b> three numbered steps. <b>Signalling:</b> the same colour-and-number highlights as S5.2. <b>Spatial contiguity:</b> feedback appears directly under the chosen answer. <b>Personalisation:</b> learners use their own mail or their own field.</dd>
   </dl></div></details>
 </section>
 
@@ -957,60 +993,57 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
 <section class="screen" id="s5-4" aria-labelledby="s54-title">
   <p class="eyebrow">Section 2 · Get started · S5.4</p>
   <h1 id="s54-title" tabindex="-1">Check before you use it</h1>
-  <p class="lead measure">Copilot generates the most likely answer. It's not a search engine. That means it can be wrong while sounding completely confident.</p>
+  <p class="lead measure">Copilot only generates the most likely answer. That means it can be wrong. Unfortunately, it answers as if it's completely sure of itself.</p>
 
-  <h2>Real imperfections</h2>
+  <h2>What this looks like in practice</h2>
   <div class="gallery">
-    <div class="g"><h3><span aria-hidden="true">⛑️</span> The tiny helmet</h3><p style="margin:0">An image of a toolbox looked great, but the safety helmet was far too small compared with everything else. Good enough for a slide, not for a printed poster.</p></div>
-    <div class="g"><h3><span aria-hidden="true">📬</span> The old emails</h3><p style="margin:0">A summary of “open work” included emails that had already been dealt with weeks ago. Copilot couldn't know they were done.</p></div>
-    <div class="g"><h3><span aria-hidden="true">🔗</span> The link that went nowhere</h3><p style="margin:0">A learning plan contained a useful-looking link to a video that didn't exist. Always click before you share.</p></div>
+    <div class="g"><h3><span aria-hidden="true">📬</span> The email that was already dealt with</h3><p style="margin:0">Copilot listed an email as open work. But the question had already been answered in a meeting, so the answer was never in the mailbox. Copilot can only see what's in its sources. You know what happened outside them.</p></div>
+    <div class="g"><h3><span aria-hidden="true">🗣️</span> The expert term</h3><p style="margin:0">Karin asked Copilot for all the “major non-conformities” in an audit report. In quality management, that's a formal category. Copilot listed everything it thought was important instead. Same words, two meanings, one confident answer.</p></div>
   </div>
 
-  <h2><svg class="h-ico" aria-hidden="true"><use href="#i-warn"/></svg> Two things to remember about Copilot's output</h2>
-  <div class="two-notes warn-notes">
-    <p><b>The shield protects your data. It doesn't make Copilot right.</b> AI can be wrong while sounding completely confident. That's why you review every answer.</p>
-    <p><b>What you share is no longer private.</b> If you send a Copilot-drafted email to a colleague, it becomes normal work information that they, and their Copilot, can see.</p>
-  </div>
-
-  <h2>Your review checklist: RACAU</h2>
-  <p class="measure">Like a pilot's checklist before take-off. Check your answer from the previous screen and tick each one that applies.</p>
+<h2>Your review checklist: RACAU</h2>
+  <p class="measure">Because AI can be wrong, you always have to check its answers. A good rule of thumb: <b>don't trust anything an AI tells you until you've checked it yourself.</b></p>
+  <p class="measure">This checklist helps. Like a pilot's checklist before take-off, it only takes a minute. Check the answer from your conversation on the previous screen and tick each one that applies.</p>
   <div class="racau" data-checklist="racau">
-    <label><input type="checkbox" data-store="racau-r"><span class="letter" aria-hidden="true">R</span><span><b>Relevant</b>: does it answer what I asked?</span></label>
-    <label><input type="checkbox" data-store="racau-a"><span class="letter" aria-hidden="true">A</span><span><b>Accurate</b>: are the facts, names and dates correct?</span></label>
-    <label><input type="checkbox" data-store="racau-c"><span class="letter" aria-hidden="true">C</span><span><b>Current</b>: is the information up to date?</span></label>
-    <label><input type="checkbox" data-store="racau-ap"><span class="letter" aria-hidden="true">A</span><span><b>Appropriate</b>: is it suitable to use or share in this situation?</span></label>
-    <label><input type="checkbox" data-store="racau-u"><span class="letter" aria-hidden="true">U</span><span><b>Usable</b>: can I use it, perhaps with small edits?</span></label>
+    <label><input type="checkbox" data-store="racau-r"><span class="letter" aria-hidden="true">R</span><span><b>Relevant</b>: does it answer what I actually asked?</span></label>
+    <label><input type="checkbox" data-store="racau-a"><span class="letter" aria-hidden="true">A</span><span><b>Accurate</b>: are the facts, names, numbers and sources correct?</span></label>
+    <label><input type="checkbox" data-store="racau-c"><span class="letter" aria-hidden="true">C</span><span><b>Current</b>: is it up to date, with nothing that's already been dealt with?</span></label>
+    <label><input type="checkbox" data-store="racau-ap"><span class="letter" aria-hidden="true">A</span><span><b>Appropriate</b>: is it OK to share? The right tone for the reader, fair, and nothing confidential.</span></label>
+    <label><input type="checkbox" data-store="racau-u"><span class="letter" aria-hidden="true">U</span><span><b>Usable</b>: is it complete enough for my purpose, or what do I still need to add or edit?</span></label>
   </div>
   <p class="counter" aria-live="polite" data-counter="racau">0 of 5 checked</p>
 
   <div class="activity">
     <span class="label">Review your answer</span>
     <div class="q" data-q="s54-src">
-      <p class="prompt">1. Which sources did Copilot use for your summary?</p>
+      <p class="prompt">1. Which sources did Copilot use for your answer?</p>
       <div class="opts stack">
-        <button type="button" class="opt" data-opt="a">I can see which emails it used (references or source list)</button>
-        <button type="button" class="opt" data-opt="b">It used emails, but also chats, files or meetings</button>
+        <button type="button" class="opt" data-opt="a">I can see the sources it used (reference numbers or a source list)</button>
+        <button type="button" class="opt" data-opt="b">It used more than I expected, such as chats, files, meetings or websites</button>
         <button type="button" class="opt" data-opt="c">I couldn't tell</button>
       </div>
       <div class="fb" data-for="a" aria-live="polite">Good. Checking the sources is the quickest way to check accuracy. Open one or two to confirm.</div>
-      <div class="fb" data-for="b" aria-live="polite">That's Work IQ in action: Copilot looks across your work information. Check that the extra sources are actually relevant.</div>
-      <div class="fb" data-for="c" aria-live="polite">Look for the small reference numbers or the sources at the end of the answer. You can also ask: “Which emails did you use?”</div>
+      <div class="fb" data-for="b" aria-live="polite">Copilot looks across everything it can reach. Check that the extra sources are actually relevant and reliable.</div>
+      <div class="fb" data-for="c" aria-live="polite">Look for the small reference numbers or the sources at the end of the answer. You can also ask: “Which sources did you use?”</div>
     </div>
     <div class="q" data-q="s54-miss">
-      <p class="prompt">2. Did Copilot miss open work you know about?</p>
+      <p class="prompt">2. Did Copilot miss something you know about, or include something that's no longer relevant?</p>
       <div class="opts"><button type="button" class="opt" data-opt="y">Yes</button><button type="button" class="opt" data-opt="n">No</button><button type="button" class="opt" data-opt="u">Not sure</button></div>
       <div class="fb" data-for="y" aria-live="polite">That's normal and exactly why you check. Copilot only sees what's in its sources. You know your work best.</div>
-      <div class="fb" data-for="n" aria-live="polite">Great. Did it include anything that was already done? That's the other common mistake.</div>
-      <div class="fb" data-for="u" aria-live="polite">Compare the summary with your inbox for one minute. It helps you learn how far you can trust it.</div>
+      <div class="fb" data-for="n" aria-live="polite">Great. Still, open one or two sources to confirm. That's how you learn how far you can trust it.</div>
+      <div class="fb" data-for="u" aria-live="polite">Compare the answer with your inbox or the sources for one minute. It helps you learn how far you can trust it.</div>
     </div>
-    <label class="field" for="s54-follow">3. What did your follow-up question change?</label>
-    <textarea id="s54-follow" data-store="s54-follow" placeholder="After my follow-up, Copilot…"></textarea>
+    <label class="field" for="s54-follow">3. Would you use this answer as it is? What would you check or change before you use or share it?</label>
+    <textarea id="s54-follow" data-store="s54-follow" placeholder="Before I use it, I would…"></textarea>
     <p class="status" aria-live="polite" data-saved="s54-follow"></p>
   </div>
 
   <details class="dnotes"><summary>Design notes for the assessor</summary><div class="inner"><dl>
     <dt>Outcome</dt><dd>ALO-2, ALO-3 (M2-LO4) · about 5 minutes</dd>
-    <dt>Rationale</dt><dd>Concrete questions about the learner's own result build evaluative judgement and make the Work IQ sources visible. The examples of imperfections come from real use. RACAU is a memorable checklist that returns in Foundation Skills. Answers provide evidence for the outcome and input for programme evaluation.</dd>
+    <dt>Rationale</dt><dd>Concrete questions about the learner's own result build evaluative judgement and make the sources visible. The two examples come from real use and show the two most common causes of errors at work: information outside Copilot's sources, and words with a specialist meaning. The questions work for both the mail task and the internet alternative. Answers provide evidence for the outcome and input for programme evaluation.</dd>
+    <dt>RACAU</dt><dd>RACAU is the programme's own mnemonic, not an established framework. It adapts established source-evaluation checks, such as the CRAAP test (Blakeslee, 2004) and the SIFT method (Caulfield, 2019), to workplace AI output, where the learner rather than an author is responsible for the result. In v6, Appropriate and Usable were sharpened so they no longer overlap: Appropriate asks “Is it OK?” (tone, fairness, confidentiality: the effect on other people); Usable asks “Is it enough?” (completeness and fit for the learner's purpose). RACAU returns in Foundation Skills.</dd>
+    <dt>Personas</dt><dd><b>Karin</b>'s expert-term example validates her concern about accuracy and shows that her expertise is exactly what's needed to catch errors. <b>Sophie</b>, who may trust a quick answer, practises checking her own result. <b>Emma</b> gets a short checklist rather than open-ended advice. <b>Tom</b> is asked to judge whether he'd actually use the answer, not just tick boxes.</dd>
+    <dt>Mayer</dt><dd><b>Coherence (v6):</b> the image example (the tiny helmet) was removed because learners haven't seen the image, and the dead-link example was replaced with a more realistic expert-term misunderstanding. The two output warnings moved back to S4.3, so this screen has one focus: reviewing. <b>Signalling:</b> one letter per check. <b>Personalisation:</b> learners review their own answer, not a sample.</dd>
     <dt>Prototype note</dt><dd>In production, the imperfection examples show the actual images. Answers are stored in the learning platform; the prototype stores them only in the learner's own browser.</dd>
   </dl></div></details>
 </section>
@@ -1040,6 +1073,7 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
 
   <div class="activity">
     <span class="label">Note this</span>
+    <p class="measure">Learning sticks when you use it straight away. Make a small, concrete plan for your next try: what you'll do, when you'll do it, and what can help you. The more specific, the more likely you'll actually do it.</p>
     <label class="field" for="s8-n1">My next step is…</label>
     <input type="text" id="s8-n1" data-store="s8-n1" placeholder="e.g. let Copilot summarise my Monday-morning mail">
     <label class="field" for="s8-n2">I will do this when…</label>
@@ -1051,14 +1085,14 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
     <p style="font-size:.85rem">In 3–5 days, you'll receive a short email reminding you of this commitment.</p>
   </div>
 
-  <div class="pilot">Copilot assists. You stay the pilot.</div>
+  <div class="pilot">Copilot assists. You stay in control.</div>
 
   <p style="text-align:center"><button type="button" class="btn" data-show="s8-signup" aria-pressed="false">Sign up for Foundation Skills</button></p>
   <div class="panel" id="s8-signup" data-panel-group="s8-signup"><p class="callout">In the full programme, this button opens the sign-up page for the next phase: Foundation Skills.</p></div>
 
   <details class="dnotes"><summary>Design notes for the assessor</summary><div class="inner"><dl>
     <dt>Outcome</dt><dd>ALO-6 (M3-LO3) · about 3 minutes</dd>
-    <dt>Rationale</dt><dd>Implementation intentions (“I will do this when…”) increase follow-through. Fixed feedback per readiness level points to fitting support without needing adaptive technology, and treats extra practice as a choice rather than a failure. The commitment returns in the follow-up email after 3–5 days (reinforcement strategy).</dd>
+    <dt>Rationale</dt><dd>Implementation intentions (“I will do this when…”) increase follow-through (Gollwitzer, 1999). The short introduction explains why the plan matters, so learners see it as useful rather than as a form to fill in. Fixed feedback per readiness level points to fitting support without needing adaptive technology, and treats extra practice as a choice rather than a failure. The commitment returns in the follow-up email after 3–5 days (reinforcement strategy).</dd>
   </dl></div></details>
 </section>
 
@@ -1245,12 +1279,12 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
   /* Download notes */
   document.getElementById("download-notes").addEventListener("click",function(){
     var lines=["My Copilot notes","================","",
-      "Best prompt (S5.3):",store.get("s53-note")||"-","",
-      "What my follow-up changed (S5.4):",store.get("s54-follow")||"-","",
+      "Next time I'll add to my first prompt (S5.3):",store.get("s53-note")||"-","",
+      "Before I use an answer, I check (S5.4):",store.get("s54-follow")||"-","",
       "My next step is: "+(store.get("s8-n1")||"-"),
       "I will do this when: "+(store.get("s8-n2")||"-"),
       "The support I may use is: "+(store.get("s8-n3")||"-"),"",
-      "Copilot assists. You stay the pilot."];
+      "Copilot assists. You stay in control."];
     var blob=new Blob([lines.join("\n")],{type:"text/plain"});
     var url=URL.createObjectURL(blob);
     var a=document.createElement("a");a.href=url;a.download="my-copilot-notes.txt";document.body.appendChild(a);a.click();a.remove();
