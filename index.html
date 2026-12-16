@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-GB" dir="ltr">
 <head>
-<meta charset="utf-8"><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beyond Prompting: Copilot at Work – Awareness &amp; Activation e-learning (prototype)</title>
 <meta name="description" content="Prototype of the Awareness &amp; Activation e-learning for Microsoft 365 Copilot. CDLP Part 2 – Instructional Design.">
@@ -27,7 +27,7 @@ a{color:var(--primary)}
 .proto-bar strong{color:#fff}
 .proto-bar button{font:inherit;font-size:.82rem;background:transparent;color:#fff;border:1px solid #fff;border-radius:6px;padding:.2em .7em;cursor:pointer}
 .layout{display:grid;grid-template-columns:300px 1fr;min-height:calc(100vh - 34px)}
-.layout.menu-hidden{grid-template-columns:0 1fr}
+.layout.menu-hidden{grid-template-columns:minmax(0,1fr)}
 .layout.menu-hidden .index{display:none}
 .index{background:#fff;border-inline-end:1px solid var(--line);padding:1.2em 1em;position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto}
 .course-title{font-weight:700;color:var(--heading);font-size:1.02rem;margin-block-end:.2em}
@@ -198,6 +198,98 @@ label.field{display:block;font-weight:600;color:var(--heading);margin-block:1em 
   .annot .ui{grid-template-columns:1fr}
   .annot .rail{flex-direction:row;flex-wrap:wrap}
 }
+
+/* ===== v2: calm & accessible theme ===== */
+:root{
+  --text:#2B2B2B; --heading:#1A1A1A; --muted:#595959; --purple-text:#6B2F9A;
+  --bg:#FFFFFF; --bg-soft:#F7F7F5; --bg-purple:#F7F2FB; --ok-bg:#EEF6F1; --warn-bg:#FFF8EC; --bad-bg:#FDF1F0;
+  --line:#E4E7E5; --control:#7A847F; --radius:12px; --shadow:none;
+}
+body{background:var(--bg);font-size:1.0625rem;line-height:1.65}
+h1{font-size:2rem;font-weight:700;margin-block-end:.6em;letter-spacing:-.01em}
+h2{font-size:1.35rem;margin-block-start:2.4em}
+h3{font-size:1.1rem}
+p{margin-block-end:1.1em}
+a{color:var(--primary-dark);text-underline-offset:.15em}
+:focus-visible{outline:3px solid var(--heading);outline-offset:3px}
+/* quiet top bar */
+.proto-bar{background:var(--bg-soft);color:var(--muted);border-block-end:1px solid var(--line);font-size:.875rem;padding:.6em 1.25em}
+.proto-bar strong{color:var(--heading)}
+.proto-bar button{font-size:.875rem;color:var(--heading);border:1px solid var(--control);background:#fff;padding:.4em .9em;min-height:2.25rem}
+/* calm menu */
+.layout{grid-template-columns:280px minmax(0,1fr)}
+.index{background:var(--bg-soft);border-inline-end:1px solid var(--line);padding:1.6em 1.1em}
+.course-title{font-size:1.05rem}
+.course-sub,.progress-label{font-size:.875rem;color:var(--muted)}
+.progress{height:6px;background:#E6DDF0}
+.index h2{font-size:.875rem;text-transform:none;letter-spacing:0;color:var(--muted);font-weight:600;margin-block:1.6em .4em}
+.nav-btn{font-size:.9375rem;padding:.5em .6em;min-height:2.5rem;align-items:center;color:var(--text);border-radius:8px}
+.nav-btn:hover{background:#ECEEEC}
+.nav-btn[aria-current="page"]{background:#fff;color:var(--primary-dark);box-shadow:inset 3px 0 0 var(--primary)}
+.nav-btn .code,.nav-off .code{font-weight:400;color:var(--muted)}
+.nav-off{font-size:.875rem;color:var(--muted);padding:.35em .6em}
+.nav-off em{display:none}
+.nav-note{font-size:.8125rem;color:var(--muted);margin-block:1.6em 0;border-block-start:1px solid var(--line);padding-block-start:1em}
+/* content: no box-in-box, generous whitespace, comfortable line length */
+main{padding:3em clamp(1.25em,5vw,4em) 4em}
+.page{max-width:760px;background:transparent;box-shadow:none;border-radius:0;padding:0}
+.measure{max-width:65ch}
+.eyebrow{font-size:.875rem;font-weight:600;letter-spacing:0;text-transform:none;color:var(--muted);margin-block-end:.5em}
+.lead{font-size:1.2rem;color:var(--text);line-height:1.6}
+.pager{max-width:760px;margin-block-start:3em;padding-block-start:1.5em;border-block-start:1px solid var(--line);justify-content:space-between}
+.btn{border-radius:8px;padding:.65em 1.4em;min-height:2.75rem}
+.btn.ghost{border-color:var(--control);color:var(--heading)}
+.btn.ghost:hover{background:var(--bg-soft)}
+.btn[disabled]{opacity:1;background:#fff;border-color:var(--line);color:#767676}
+.footer{max-width:760px;color:var(--muted);font-size:.8125rem;margin-block-start:3em}
+/* cards and callouts: soft fills, fewer lines */
+.cards{gap:1.25em;margin-block:1.5em}
+.card{border:0;background:var(--bg-soft);padding:1.25em}
+.card .icon,.door .icon{font-size:1.25rem;opacity:.85}
+.time{font-size:.875rem;color:var(--muted);font-weight:600}
+.callout{border-inline-start:4px solid var(--secondary);background:var(--bg-purple);padding:1.1em 1.3em;margin-block:2em;border-radius:0 8px 8px 0}
+.callout.green{border-color:var(--primary);background:var(--ok-bg)}
+.pilot{font-size:1.15rem;font-weight:600;border:0;background:transparent;color:var(--primary-dark);padding:1.5em 0;margin-block:2em;border-block:1px solid var(--line);border-radius:0}
+/* activities: one clear frame, plain heading instead of a coloured badge */
+.activity{border:1px solid var(--line);border-radius:var(--radius);padding:1.5em 1.6em;margin-block:2.5em;background:#fff}
+.activity>.label{display:block;background:none;color:var(--purple-text);font-size:.9375rem;font-weight:700;text-transform:none;letter-spacing:0;padding:0;margin-block-end:.4em}
+.q{padding-block:1.25em}
+.opts{gap:.6em}
+.opt,.door{border:1px solid var(--control);min-height:2.75rem;color:var(--heading)}
+.opt{padding:.55em 1em}
+.opt:hover,.door:hover{border-color:var(--primary);background:var(--bg-soft)}
+.opt[aria-pressed="true"],.door[aria-pressed="true"]{border:2px solid var(--purple-text);background:var(--bg-purple);color:var(--heading)}
+.fb{border-inline-start-width:4px;padding:.8em 1.1em;margin-block-start:.9em}
+.fb.good .verdict{color:var(--primary-dark)}
+table.checks th,table.checks td{padding:.9em .7em}
+table.checks th{font-size:.875rem;color:var(--muted);font-weight:600}
+.check-ico{font-size:1.25rem}
+details{border:1px solid var(--line);margin-block:1.25em}
+details>summary{padding:.85em 1.1em;min-height:2.75rem}
+details.dnotes{background:transparent;border:1px dashed var(--control);margin-block-start:3.5em}
+details.dnotes>summary{color:var(--muted);font-weight:600;font-size:.9375rem}
+.tag{font-size:.8125rem;background:var(--bg-soft);color:var(--muted);border-color:var(--line)}
+.story-grid b,.result b{font-size:.8125rem;text-transform:none;letter-spacing:0;color:var(--muted)}
+.story-grid div{background:var(--bg-soft)}
+.mock{border-color:var(--line);font-size:.875rem}
+.mock .bar{font-size:.8125rem;color:var(--muted);background:var(--bg-soft)}
+.mock .acct,.shield,.workiq{font-size:.8125rem}
+.mock .promptbox,.annot .pbox{color:var(--muted)}
+.mock figcaption{font-size:.875rem;background:#fff;color:var(--heading);font-weight:600}
+.compare .col{border:1px solid var(--line)}
+.compare .col.weak{border-inline-start:4px solid var(--bad)}
+.compare .col.strong{border-inline-start:4px solid var(--primary)}
+.steps>li{border:0;background:var(--bg-soft)}
+.gallery .g,.mail,.racau label{border-color:var(--line)}
+textarea,input[type=text]{border:1px solid var(--control);min-height:2.75rem}
+textarea:focus,input[type=text]:focus{border-color:var(--heading)}
+.racau .letter{color:var(--purple-text)}
+.status,.counter{color:var(--primary-dark)}
+@media (max-width:820px){
+  .layout,.layout.menu-hidden{grid-template-columns:minmax(0,1fr)}
+  main{padding-block-start:2em}
+  h1{font-size:1.65rem}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{.index,.proto-bar,.pager{display:none}.layout{display:block}.screen{display:block!important;page-break-after:always}.fb,.after,.panel{display:block}}
 </style>
@@ -252,6 +344,7 @@ label.field{display:block;font-weight:600;color:var(--heading);margin-block:1em 
       <li><span class="nav-off"><span class="code">S7</span><span>Final check</span><em>not in prototype</em></span></li>
       <li><button class="nav-btn" type="button" data-go="s8"><span class="code">S8</span><span>Your next step</span><span class="tick" data-tick="s8"></span></button></li>
     </ul>
+    <p class="nav-note">Grey items without a link are designed but not built in this prototype.</p>
   </nav>
 
   <main id="content" tabindex="-1">
@@ -905,11 +998,13 @@ label.field{display:block;font-weight:600;color:var(--heading);margin-block:1em 
   document.getElementById("next").addEventListener("click",function(){var i=ORDER.indexOf(current());if(i<ORDER.length-1)go(ORDER[i+1]);});
 
   var layout=document.getElementById("layout"),tm=document.getElementById("toggle-menu");
-  tm.addEventListener("click",function(){
-    var hidden=layout.classList.toggle("menu-hidden");
+  function setMenu(hidden){
+    layout.classList.toggle("menu-hidden",hidden);
     tm.textContent=hidden?"Show menu":"Hide menu";
     tm.setAttribute("aria-expanded",hidden?"false":"true");
-  });
+  }
+  tm.addEventListener("click",function(){setMenu(!layout.classList.contains("menu-hidden"));});
+  if(window.matchMedia&&window.matchMedia("(max-width:820px)").matches){setMenu(true);}
 
   /* Questions: choose an option, show matching feedback */
   function answer(q,opt,save){
