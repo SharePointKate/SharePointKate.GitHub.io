@@ -324,6 +324,10 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
 .callout.warn{border-color:var(--warn);background:var(--warn-bg)}
 .warn-notes p{background:var(--warn-bg);border-inline-start:4px solid var(--warn);border-radius:0 12px 12px 0}
 .who-tag{display:block;font-size:.875rem;font-weight:600;color:var(--muted);margin-block-end:.2em}
+
+/* v5: one consistent text width */
+.page,.pager,.footer{max-width:720px}
+.measure,.hook-text{max-width:none}
 @media (max-width:820px){
   .layout,.layout.menu-hidden{grid-template-columns:minmax(0,1fr)}
   main{padding-block-start:2em}
