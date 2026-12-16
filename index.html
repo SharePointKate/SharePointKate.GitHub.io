@@ -285,6 +285,43 @@ textarea,input[type=text]{border:1px solid var(--control);min-height:2.75rem}
 textarea:focus,input[type=text]:focus{border-color:var(--heading)}
 .racau .letter{color:var(--purple-text)}
 .status,.counter{color:var(--primary-dark)}
+
+/* ===== v3: S1, S4.2, S4.3 ===== */
+.hook{margin-block:1.5em 2em;padding:1.75em 2em;border-radius:12px;background:var(--ok-bg)}
+.hook-num{font-size:1.35rem;font-weight:700;color:var(--primary-dark);margin:0 0 .4em;line-height:1.1}
+.hook-num span{display:block;font-size:4.5rem;line-height:1;letter-spacing:-.02em}
+.hook-text{font-size:1.125rem;color:var(--heading);max-width:60ch}
+.source{font-size:.875rem;color:var(--muted);margin:1em 0 0}
+.values{list-style:none;padding:0;margin:1.5em 0 2em;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.75em}
+.values li{background:var(--bg-purple);border-radius:12px;padding:1em;display:flex;flex-direction:column;gap:.2em}
+.values svg{width:32px;height:32px;color:var(--purple-text);margin-block-end:.3em}
+.values b{color:var(--heading);line-height:1.3}
+.values span{font-size:.875rem;color:var(--muted);line-height:1.4}
+.story-card>summary{display:flex;flex-wrap:wrap;gap:.2em 1em;align-items:baseline}
+.story-card .who{color:var(--heading);font-weight:400}
+.story-card .who b{font-weight:700}
+.story-card .what{color:var(--primary-dark)}
+.value-box{margin-block-start:1em;background:var(--bg-purple);border-inline-start:4px solid var(--secondary);border-radius:0 8px 8px 0;padding:1em 1.2em}
+.value-box p{margin-block-end:.5em}.value-box p:last-child{margin:0}
+.value-title{font-weight:700;color:var(--purple-text);font-size:.9375rem}
+.value-row{display:flex;gap:.6em;flex-wrap:wrap}
+.val{display:inline-flex;align-items:center;gap:.4em;background:#fff;border:1px solid #D9C4EC;border-radius:999px;padding:.25em .8em .25em .55em;font-weight:600;color:var(--heading);font-size:.9375rem}
+.val svg{width:20px;height:20px;color:var(--purple-text)}
+.opt .oi{width:20px;height:20px;vertical-align:-4px;margin-inline-end:.5em;color:var(--purple-text)}
+.intro-box{border-inline-start:4px solid var(--primary);padding:.3em 0 .3em 1.3em;margin-block:1.5em 2em}
+.intro-box .lead{font-size:1.3rem;font-weight:600;color:var(--heading)}
+.intro-box p:last-child{margin:0;font-size:1.125rem}
+.check-cards{list-style:none;padding:0;margin:1.5em 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1em}
+.check-cards li{background:var(--bg-soft);border-radius:12px;padding:1.4em 1.25em}
+.big-check{width:52px;height:52px;display:block;margin-block-end:.6em}
+.check-no{font-size:.875rem;font-weight:600;color:var(--muted);margin:0}
+.check-cards h3{font-size:1.2rem;margin:.1em 0 .4em}
+.check-cards li p:last-child{margin:0}
+.h-ico{width:24px;height:24px;vertical-align:-4px}
+.facts li{margin-block-end:.4em}
+.two-notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1em;margin-block:1.5em}
+.two-notes p{background:var(--bg-soft);border-radius:12px;padding:1.1em 1.25em;margin:0}
+.who-tag{display:block;font-size:.875rem;font-weight:600;color:var(--muted);margin-block-end:.2em}
 @media (max-width:820px){
   .layout,.layout.menu-hidden{grid-template-columns:minmax(0,1fr)}
   main{padding-block-start:2em}
@@ -298,6 +335,12 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
 <a class="skip" href="#content">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-shield" viewBox="0 0 24 24"><path fill="#1E7A45" d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3z"/><path fill="#fff" d="m10.6 15.6-3.3-3.3 1.4-1.4 1.9 1.9 4.7-4.7 1.4 1.4z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#1E7A45"/><path d="m14 24.5 7 7 13-14" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="v-faster" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/></symbol>
+  <symbol id="v-better" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+  <symbol id="v-creative" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="v-impossible" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21l7-11 4 6 3-4 6 9z"/><path d="M9 10V3l5 2-5 2"/></symbol>
+  <symbol id="v-learn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></symbol>
 </svg>
 
 <div class="proto-bar" role="note">
@@ -314,14 +357,14 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
 
     <h2>Start</h2>
     <ul>
-      <li><button class="nav-btn" type="button" data-go="s1"><span class="code">S1</span><span>Why Copilot, why now</span><span class="tick" data-tick="s1"></span></button></li>
+      <li><button class="nav-btn" type="button" data-go="s1"><span class="code">S1</span><span>An extra hour a week</span><span class="tick" data-tick="s1"></span></button></li>
       <li><span class="nav-off"><span class="code">S2</span><span>What to expect</span><em>not in prototype</em></span></li>
       <li><span class="nav-off"><span class="code">S3</span><span>Self-assessment</span><em>not in prototype</em></span></li>
     </ul>
     <h2>Section 1 · Discover Copilot</h2>
     <ul>
       <li><span class="nav-off"><span class="code">S4.1</span><span>Everyday AI</span><em>not in prototype</em></span></li>
-      <li><button class="nav-btn" type="button" data-go="s4-2"><span class="code">S4.2</span><span>Real stories + quiz</span><span class="tick" data-tick="s4-2"></span></button></li>
+      <li><button class="nav-btn" type="button" data-go="s4-2"><span class="code">S4.2</span><span>Real stories: where's the value?</span><span class="tick" data-tick="s4-2"></span></button></li>
       <li><button class="nav-btn" type="button" data-go="s4-3"><span class="code">S4.3</span><span>Safe to experiment</span><span class="tick" data-tick="s4-3"></span></button></li>
       <li><span class="nav-off"><span class="code">S4.4</span><span>Where could Copilot add value?</span><em>not in prototype</em></span></li>
       <li><span class="nav-off"><span class="code">S4.5</span><span>Recap</span><em>not in prototype</em></span></li>
@@ -353,31 +396,31 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
 <!-- ===================== S1 ===================== -->
 <section class="screen" id="s1" aria-labelledby="s1-title">
   <p class="eyebrow">Start · S1</p>
-  <h1 id="s1-title" tabindex="-1">Why Copilot, why now</h1>
-  <p class="lead measure">You now have Microsoft 365 Copilot: an AI assistant for your everyday work. Let's see what that looks like on an ordinary Monday.</p>
+  <h1 id="s1-title" tabindex="-1">What would you do with an extra hour a week?</h1>
 
-  <h2>Emma's Monday</h2>
-  <div class="cards">
-    <div class="card">
-      <div class="icon" aria-hidden="true">📄</div>
-      <p class="time">09:00</p>
-      <h3>A 30-page policy</h3>
-      <p>A new policy lands in Emma's inbox, full of jargon. Copilot gives her a plain-language summary in a minute. Emma checks the parts that affect her team.</p>
-    </div>
-    <div class="card">
-      <div class="icon" aria-hidden="true">✉️</div>
-      <p class="time">11:30</p>
-      <h3>A tricky email</h3>
-      <p>Emma has to tell a client that a delivery date will slip. Copilot drafts a friendly, constructive version. Emma adjusts it and decides what gets sent.</p>
-    </div>
-    <div class="card">
-      <div class="icon" aria-hidden="true">💬</div>
-      <p class="time">15:00</p>
-      <h3>200 survey comments</h3>
-      <p>Her team's survey returns 200 open comments. Copilot groups them into themes. Emma checks the patterns against the comments themselves.</p>
+  <div class="hook">
+    <p class="hook-num"><span>14</span> minutes a day</p>
+    <p class="hook-text">That's how much time early Microsoft 365 Copilot users saved on average. That adds up to <b>more than an hour every week</b>. One in five saved more than 30 minutes a day.</p>
+    <p class="hook-text">And what did they do with that time? Most spent it on <b>focus work</b>: the work that really needs them.</p>
+    <p class="source">Source: Microsoft Work Trend Index, <a href="https://www.microsoft.com/en-us/worklab/work-trend-index/copilots-earliest-users-teach-us-about-generative-ai-at-work" target="_blank" rel="noopener">What can Copilot's earliest users teach us about generative AI at work?</a> (2023). Survey of 297 early users.</p>
+  </div>
+  <p class="lead measure">You now have the same Copilot. This short course helps you find <em>your</em> extra hour, safely and in your own way.</p>
+
+  <div class="activity">
+    <span class="label">Which sounds most like you?</span>
+    <div class="q" data-q="s1-you">
+      <div class="opts stack">
+        <button type="button" class="opt" data-opt="emma">“I know Copilot exists, but I don't know how it helps <em>me</em>.”</button>
+        <button type="button" class="opt" data-opt="tom">“I already use AI. I want to get more out of it.”</button>
+        <button type="button" class="opt" data-opt="karin">“I already do my job well. Why should I change the way I work?”</button>
+        <button type="button" class="opt" data-opt="sophie">“I know how to use AI, but not yet how to use it professionally.”</button>
+      </div>
+      <div class="fb" data-for="emma" aria-live="polite">Then this course is built for you. You'll see real examples from everyday work, and by the end you'll have tried one task of your own. Most people start saving time with emails, meetings and long documents.</div>
+      <div class="fb" data-for="tom" aria-live="polite">Good, you have a head start. Use the menu to move at your own pace. One tip: don't skip the three safety checks in S4.3. Experienced users get caught out there too, often on their phone.</div>
+      <div class="fb" data-for="karin" aria-live="polite">A fair question. Copilot doesn't replace your expertise. In the same research, people worked faster with no measurable drop in accuracy, and every example in this course shows the human checking the result. You decide whether it earns a place in your work.</div>
+      <div class="fb" data-for="sophie" aria-live="polite">That's exactly what this course is about. A quick answer isn't always a good answer. You'll learn when Copilot is the right tool, what you can safely share, and how to check its output before it goes to your manager or a client.</div>
     </div>
   </div>
-  <div class="pilot">Copilot assists. You stay the pilot.</div>
 
   <div class="activity" data-group="s1-poll">
     <span class="label">Quick poll</span>
@@ -386,81 +429,113 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
       <div class="opts stack">
         <button type="button" class="opt" data-opt="a">Reading and summarising long documents</button>
         <button type="button" class="opt" data-opt="b">Writing emails and messages</button>
-        <button type="button" class="opt" data-opt="c">Making sense of lots of information</button>
+        <button type="button" class="opt" data-opt="c">Catching up on meetings and information</button>
         <button type="button" class="opt" data-opt="d">Getting started on something new</button>
       </div>
-      <div class="fb" data-for="a" aria-live="polite">Then Emma's 09:00 moment is for you. Summarising, and explaining in plain language, is one of the quickest wins with Copilot.</div>
-      <div class="fb" data-for="b" aria-live="polite">You're not alone. Copilot is a great writing partner, especially for getting the tone right in a difficult message. You'll try this later in the course.</div>
-      <div class="fb" data-for="c" aria-live="polite">Copilot is good at spotting patterns in a lot of text or numbers, like Emma's survey comments. You'll still check the patterns yourself.</div>
-      <div class="fb" data-for="d" aria-live="polite">The blank page! Use Copilot to brainstorm or make a first draft, then make it your own.</div>
+      <div class="fb" data-for="a" aria-live="polite">Then summarising is your quickest win. Ask Copilot to explain a long document in plain language, then check the parts that matter to you.</div>
+      <div class="fb" data-for="b" aria-live="polite">You're not alone: 64% of early users said Copilot helped them spend less time on email. You'll try this yourself later in the course.</div>
+      <div class="fb" data-for="c" aria-live="polite">Early users caught up on a missed meeting nearly 4 times faster with Copilot. You'll still check what matters most.</div>
+      <div class="fb" data-for="d" aria-live="polite">The blank page! 87% of early users said Copilot made it easier to start a first draft. Then you make it your own.</div>
     </div>
   </div>
 
-  <div class="activity">
-    <span class="label">Gut feeling</span>
-    <p class="measure">No right or wrong answers yet. Just go with your gut. You'll come back to these statements later in the course.</p>
-    <div class="q" data-q="s1-g1">
+  <div class="activity" data-group="s1-gut">
+    <span class="label">Gut feeling: true or false?</span>
+    <p class="measure">Go with your gut. You'll get a quick answer now, and the full story later in the course.</p>
+    <div class="q" data-q="s1-g1" data-correct="f" data-neutral="n">
       <p class="prompt">“Copilot uses what I type to train the AI.”</p>
       <div class="opts"><button type="button" class="opt" data-opt="t">True</button><button type="button" class="opt" data-opt="f">False</button><button type="button" class="opt" data-opt="n">No idea</button></div>
-      <div class="fb" data-for="t" aria-live="polite">Noted. We'll come back to this one.</div><div class="fb" data-for="f" aria-live="polite">Noted. We'll come back to this one.</div><div class="fb" data-for="n" aria-live="polite">That's fine. We'll come back to this one.</div>
+      <div class="fb" data-for="f" aria-live="polite">When you're signed in with your work account, your prompts and answers are not used to train the AI. But there's one catch… In S4.3 you'll learn how to spot it in ten seconds.</div>
+      <div class="fb" data-for="t" aria-live="polite">Many people think so, but it's false. With your work account, your prompts and answers are not used to train the AI. There's one catch, though. In S4.3 you'll learn how to spot it in ten seconds.</div>
+      <div class="fb" data-for="n" aria-live="polite">It's false. With your work account, your prompts and answers are not used to train the AI. There's one catch, though. In S4.3 you'll learn how to spot it in ten seconds.</div>
     </div>
-    <div class="q" data-q="s1-g2">
+    <div class="q" data-q="s1-g2" data-correct="f" data-neutral="n">
       <p class="prompt">“Copilot is mainly useful for writing long documents.”</p>
       <div class="opts"><button type="button" class="opt" data-opt="t">True</button><button type="button" class="opt" data-opt="f">False</button><button type="button" class="opt" data-opt="n">No idea</button></div>
-      <div class="fb" data-for="t" aria-live="polite">Noted. We'll come back to this one.</div><div class="fb" data-for="f" aria-live="polite">Noted. We'll come back to this one.</div><div class="fb" data-for="n" aria-live="polite">That's fine. We'll come back to this one.</div>
+      <div class="fb" data-for="f" aria-live="polite">Writing is just one of its strengths. 86% of early users said Copilot made it easier to catch up on what they'd missed, like a meeting or a long email thread. In S4.2 you'll meet colleagues who use it in very different ways.</div>
+      <div class="fb" data-for="t" aria-live="polite">It's great for writing, but that's only the start. 86% of early users said Copilot made it easier to catch up on what they'd missed, like a meeting or a long email thread. In S4.2 you'll see more.</div>
+      <div class="fb" data-for="n" aria-live="polite">It's false: writing is only one of its strengths. 86% of early users said it made catching up on missed meetings and threads easier. In S4.2 you'll see more.</div>
     </div>
-    <div class="q" data-q="s1-g3">
+    <div class="q" data-q="s1-g3" data-correct="f" data-neutral="n">
       <p class="prompt">“Copilot works like a search engine.”</p>
       <div class="opts"><button type="button" class="opt" data-opt="t">True</button><button type="button" class="opt" data-opt="f">False</button><button type="button" class="opt" data-opt="n">No idea</button></div>
-      <div class="fb" data-for="t" aria-live="polite">Noted. We'll come back to this one.</div><div class="fb" data-for="f" aria-live="polite">Noted. We'll come back to this one.</div><div class="fb" data-for="n" aria-live="polite">That's fine. We'll come back to this one.</div>
+      <div class="fb" data-for="f" aria-live="polite">It can search, but it works more like an assistant you talk to. You give it context, ask follow-up questions and let it draft or rethink. The research found that people who treat it as an assistant, not a search engine, gain the most. You'll practise this in S5.2.</div>
+      <div class="fb" data-for="t" aria-live="polite">That's how most people start using it, but it can do much more. Think of an assistant you can give context and follow-up questions. People who use it that way gain the most. You'll practise this in S5.2.</div>
+      <div class="fb" data-for="n" aria-live="polite">It's false. Copilot can search, but it works best as an assistant you give context and follow-up questions. You'll practise this in S5.2.</div>
     </div>
   </div>
 
   <details class="dnotes"><summary>Design notes for the assessor</summary><div class="inner"><dl>
     <dt>Outcome</dt><dd>ALO-1 (M1-LO1) · about 3 minutes</dd>
-    <dt>Rationale</dt><dd>Gains attention and builds relevance (Gagné 1, ARCS). The three moments are recognisable workplace tasks for Emma, the pragmatic professional. The gut-feeling statements are not scored: guessing before instruction (pretesting effect) improves later learning, and they return in S4.5 and S5.5.</dd>
-    <dt>Prototype note</dt><dd>In production, “Emma's Monday” is a 60–75 second narrated animation with captions. The prototype shows its three scenes as illustrated panels.</dd>
+    <dt>Rationale</dt><dd>Gains attention and builds relevance (Gagné event 1, ARCS attention and relevance). The hook opens with one concrete, evidence-based benefit (time) and an emotional question about what learners would do with it, rather than a feature list.</dd>
+    <dt>Personas</dt><dd><b>Emma</b> (busy, abandons learning if benefits aren't clear) sees the benefit in the first line. <b>Karin</b> (sceptical of hype, wants evidence) gets a named source, conservative figures and an answer that respects her expertise. <b>Tom</b> (bored by basics) is invited to move at his own pace, with one reason not to skip S4.3. <b>Sophie</b> (enjoys interaction and quick feedback) gets three short activities with immediate answers. The four quotes in “Which sounds most like you?” come straight from the persona profiles, so every learner recognises themselves and gets a tailored reason to continue.</dd>
+    <dt>Mayer</dt><dd><b>Signalling:</b> one large number carries the key message. <b>Coherence:</b> the earlier “Emma's Monday” scenes were removed because S4.2 tells the same stories in more depth. <b>Personalisation:</b> conversational “you” language throughout. <b>Segmenting:</b> short blocks the learner works through at their own pace.</dd>
+    <dt>Feedback</dt><dd>The gut-feeling statements now give immediate, short feedback (true or false plus one surprising fact) and end with a curiosity gap that points to the screen where the full answer follows. Guessing before instruction (pretesting effect) still primes later learning. “No idea” gets a neutral answer, not a “wrong” verdict.</dd>
+    <dt>Evidence</dt><dd>14 minutes a day is Microsoft's own conservative estimate, based on the lower end of each answer range. It is self-reported by early users in 2023 and is presented as such.</dd>
+    <dt>Prototype note</dt><dd>In production, the number counts up in a short narrated intro. To avoid redundancy, the narration then adds the emotional question rather than reading the on-screen text aloud.</dd>
   </dl></div></details>
 </section>
 
 <!-- ===================== S4.2 ===================== -->
 <section class="screen" id="s4-2" aria-labelledby="s42-title">
   <p class="eyebrow">Section 1 · Discover Copilot · S4.2</p>
-  <h1 id="s42-title" tabindex="-1">Real stories</h1>
-  <p class="lead measure">Three colleagues, three everyday tasks. Open each story to see how Copilot helped, and what the person still did themselves.</p>
+  <h1 id="s42-title" tabindex="-1">Real stories: where's the value?</h1>
+  <p class="lead measure">Copilot can add value to your work in five ways. Look out for them in the stories below.</p>
 
+  <ul class="values" aria-label="Five types of value">
+    <li><svg aria-hidden="true"><use href="#v-faster"/></svg><b>Faster</b><span>Same result, less time</span></li>
+    <li><svg aria-hidden="true"><use href="#v-better"/></svg><b>Better</b><span>Higher quality work</span></li>
+    <li><svg aria-hidden="true"><use href="#v-creative"/></svg><b>More creative</b><span>New ideas and angles</span></li>
+    <li><svg aria-hidden="true"><use href="#v-impossible"/></svg><b>Achieve the impossible</b><span>Things you couldn't do alone</span></li>
+    <li><svg aria-hidden="true"><use href="#v-learn"/></svg><b>Learn and become smarter</b><span>Become smarter yourself</span></li>
+  </ul>
+
+  <h2>Three colleagues, three tasks</h2>
+  <p class="measure">Open each story. Notice how Copilot helped, and what the person still did themselves.</p>
   <div class="story-group">
     <details class="story-card">
-      <summary><span aria-hidden="true">📄</span> The 30-page policy</summary>
+      <summary><span class="who"><b>Karin</b>, quality manager</span><span class="what">The 30-page policy</span></summary>
       <div class="inner">
         <div class="story-grid">
-          <div><b>Situation</b>The compliance team published a 30-page policy full of difficult language. Mila, a trainer, had to explain it to colleagues, but first she needed to understand it herself.</div>
-          <div><b>How Copilot helped</b>She asked Copilot for a summary, then asked it to “translate” the summary into words and examples from her own world.</div>
-          <div><b>What Mila still did</b>She checked the summary against the original and decided what her colleagues really needed to know.</div>
+          <div><b>Situation</b>The compliance team published a 30-page policy full of legal language. Karin had to explain it to her team, but first she needed to understand it herself.</div>
+          <div><b>How Copilot helped</b>She asked Copilot for a summary, then asked it to “translate” the summary into examples from her team's daily work.</div>
+          <div><b>What Karin still did</b>She checked every point against the original policy and decided what her team really needed to know.</div>
         </div>
-        <div class="tags"><span class="tag">Faster</span><span class="tag">Learn and become smarter</span></div>
+        <div class="value-box">
+          <p class="value-title">The value</p>
+          <p class="value-row"><span class="val"><svg aria-hidden="true"><use href="#v-faster"/></svg>Faster</span><span class="val"><svg aria-hidden="true"><use href="#v-learn"/></svg>Learn and become smarter</span></p>
+          <p>Hours of reading became minutes. And Karin didn't just pass the policy on: she understood it well enough to explain it.</p>
+        </div>
       </div>
     </details>
     <details class="story-card">
-      <summary><span aria-hidden="true">✉️</span> The friendlier customer email</summary>
+      <summary><span class="who"><b>Tom</b>, project manager</span><span class="what">The friendlier client email</span></summary>
       <div class="inner">
         <div class="story-grid">
-          <div><b>Situation</b>Jeroen had to tell a client that a delivery date would be missed. He's direct by nature, and his emails can come across as blunt.</div>
-          <div><b>How Copilot helped</b>He listed the points that had to be in the email and asked Copilot to make it sound friendly, constructive and open.</div>
-          <div><b>What Jeroen still did</b>He checked the facts and dates, changed a few sentences into his own words and decided when to send it.</div>
+          <div><b>Situation</b>Tom had to tell a client that a delivery date would slip. He's direct by nature, and his emails can come across as blunt.</div>
+          <div><b>How Copilot helped</b>He listed the points the email had to include and asked Copilot to make it sound friendly, constructive and open.</div>
+          <div><b>What Tom still did</b>He checked the facts and dates, put a few sentences back into his own words and decided when to send it.</div>
         </div>
-        <div class="tags"><span class="tag">Better</span><span class="tag">Faster</span></div>
+        <div class="value-box">
+          <p class="value-title">The value</p>
+          <p class="value-row"><span class="val"><svg aria-hidden="true"><use href="#v-better"/></svg>Better</span><span class="val"><svg aria-hidden="true"><use href="#v-faster"/></svg>Faster</span></p>
+          <p>The message landed better with the client, and Tom didn't spend half an hour agonising over the wording.</p>
+        </div>
       </div>
     </details>
     <details class="story-card">
-      <summary><span aria-hidden="true">💬</span> 200 survey comments</summary>
+      <summary><span class="who"><b>Emma</b>, HR advisor</span><span class="what">200 survey comments</span></summary>
       <div class="inner">
         <div class="story-grid">
-          <div><b>Situation</b>Anouk's department survey returned 200 open comments. Reading them all to find the patterns would take hours, and it would be easy to miss something.</div>
-          <div><b>How Copilot helped</b>She asked Copilot for the top recurring complaints and compliments, with how often each one came up.</div>
-          <div><b>What Anouk still did</b>She read a sample of comments to confirm the themes, and made sure no one could be identified when she shared the results.</div>
+          <div><b>Situation</b>The employee survey returned 200 open comments. Reading them all to find the patterns would take hours, and it would be easy to miss something.</div>
+          <div><b>How Copilot helped</b>She asked Copilot for the top recurring complaints and compliments, and how often each one came up.</div>
+          <div><b>What Emma still did</b>She read a sample of comments to confirm the themes, and made sure no one could be identified when she shared the results.</div>
         </div>
-        <div class="tags"><span class="tag">Faster</span><span class="tag">Achieve the impossible</span></div>
+        <div class="value-box">
+          <p class="value-title">The value</p>
+          <p class="value-row"><span class="val"><svg aria-hidden="true"><use href="#v-impossible"/></svg>Achieve the impossible</span><span class="val"><svg aria-hidden="true"><use href="#v-faster"/></svg>Faster</span></p>
+          <p>Counting themes across 200 comments is something Emma simply wouldn't have had time for. Now she could base her advice on all of them.</p>
+        </div>
       </div>
     </details>
   </div>
@@ -469,27 +544,30 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
 
   <div class="activity">
     <span class="label">Spot the value</span>
-    <div class="q" data-q="s42-quiz" data-correct="e">
-      <p class="prompt">Lisa is going on holiday to watch a famous motorcycle race. She knows nothing about it, but wants to join in the conversation. She asks Copilot for a learning plan with 15 minutes a day, each with a link to a website, blog, podcast or video. Which value does this show best?</p>
+    <div class="q" data-q="s42-quiz" data-correct="e" data-partial="a">
+      <p class="prompt">Sophie has just started as a junior marketeer. In meetings, she keeps hearing terms like “funnel”, “CTR” and “brand awareness”. She asks Copilot for a two-week learning plan: 15 minutes a day, each day with a link to an article, podcast or video. Which value does this show best?</p>
       <div class="opts stack">
-        <button type="button" class="opt" data-opt="a">Faster</button>
-        <button type="button" class="opt" data-opt="b">Better</button>
-        <button type="button" class="opt" data-opt="c">More creative</button>
-        <button type="button" class="opt" data-opt="d">Achieve the impossible</button>
-        <button type="button" class="opt" data-opt="e">Learn and become smarter</button>
+        <button type="button" class="opt" data-opt="a"><svg class="oi" aria-hidden="true"><use href="#v-faster"/></svg>Faster</button>
+        <button type="button" class="opt" data-opt="b"><svg class="oi" aria-hidden="true"><use href="#v-better"/></svg>Better</button>
+        <button type="button" class="opt" data-opt="c"><svg class="oi" aria-hidden="true"><use href="#v-creative"/></svg>More creative</button>
+        <button type="button" class="opt" data-opt="d"><svg class="oi" aria-hidden="true"><use href="#v-impossible"/></svg>Achieve the impossible</button>
+        <button type="button" class="opt" data-opt="e"><svg class="oi" aria-hidden="true"><use href="#v-learn"/></svg>Learn and become smarter</button>
       </div>
-      <div class="fb" data-for="a" aria-live="polite">It does save her searching time, but that's not the main point. Look at what Lisa gains by the end of her holiday preparation.</div>
-      <div class="fb" data-for="b" aria-live="polite">Not quite. She isn't improving a piece of work. Look at what Lisa gains for herself.</div>
-      <div class="fb" data-for="c" aria-live="polite">Not quite. She isn't looking for new ideas. Look at what Lisa gains for herself.</div>
-      <div class="fb" data-for="d" aria-live="polite">Close, because there's a lot of information out there. But the plan's real goal is about Lisa herself.</div>
-      <div class="fb" data-for="e" aria-live="polite">Lisa uses Copilot to build her own knowledge step by step. AI doesn't have to make you lazy. Used like this, it helps you get better. She still clicks each link to check it's reliable.</div>
+      <div class="fb" data-for="a" aria-live="polite">It does save her searching time, so that's part of it. But ask yourself: what does Sophie have at the end of the two weeks that she didn't have before? Try again.</div>
+      <div class="fb" data-for="b" aria-live="polite">Sophie isn't improving a piece of work here. Think about what she gains for herself. Try again.</div>
+      <div class="fb" data-for="c" aria-live="polite">She isn't looking for new ideas. Think about what she gains for herself. Try again.</div>
+      <div class="fb" data-for="d" aria-live="polite">She could have found these sources herself, it would just take longer. Think about what she gains at the end. Try again.</div>
+      <div class="fb" data-for="e" aria-live="polite">Sophie uses Copilot to build her own knowledge, step by step. AI doesn't have to make you lazy: used like this, it makes you better at your job. It's also faster than searching herself. One thing she still does: she opens every link to check that it exists and is reliable.</div>
     </div>
   </div>
 
   <details class="dnotes"><summary>Design notes for the assessor</summary><div class="inner"><dl>
     <dt>Outcome</dt><dd>ALO-1 (M1-LO2) · about 3 minutes</dd>
-    <dt>Rationale</dt><dd>Authentic stories build relevance (ARCS). Three stories are enough (coherence). Each card follows the same structure (situation, how Copilot helped, what the human still did), which models responsible use. The value tags link back to the five value types in S4.1 (signalling). The quiz applies the value types to a new situation (Merrill application) with explanatory feedback.</dd>
-    <dt>Source</dt><dd>The stories are based on real examples from the instructor-led onboarding session, with names changed.</dd>
+    <dt>Rationale</dt><dd>Authentic stories build relevance (ARCS) and demonstrate the skill before learners apply it (Merrill: demonstration, then application). Each story follows the same structure (situation, how Copilot helped, what the human still did, the value), which models responsible use and makes the stories predictable to read.</dd>
+    <dt>Personas</dt><dd>The stories are told by the personas themselves, in their own roles, so each learner meets someone like them. <b>Karin</b> checks every point against the original, which shows the sceptical learner that quality stays in human hands. <b>Tom</b> uses Copilot for tone rather than features, linking his tech enthusiasm to business value. <b>Emma</b> gets a recognisable HR task and models careful handling of personal data, a concern in her profile. <b>Sophie</b> appears in the quiz, as a new professional learning her field, and is shown checking links rather than trusting a quick result. The consistent story structure and short text blocks reduce reading effort for learners like Emma.</dd>
+    <dt>Mayer</dt><dd><b>Pre-training:</b> the five value types are named and pictured before the stories. <b>Signalling:</b> each value has its own icon, reused in every story and in the quiz options, and the value sits in a highlighted box. <b>Spatial contiguity:</b> icon and label sit together, and the value explanation sits inside the story it belongs to. <b>Coherence:</b> three stories, one structure. <b>Segmenting:</b> one story open at a time, opened by the learner.</dd>
+    <dt>Feedback</dt><dd>Designed in line with research on formative feedback (Shute, 2008; Hattie &amp; Timperley, 2007): immediate, because learners are novices; about the task, not the person; elaborated (a hint, not just “wrong”); and with a retry, so learners find the answer themselves. “Faster” is marked as partly right because it is partly right. The correct-answer feedback confirms why, mentions the secondary value and reinforces the human check.</dd>
+    <dt>Source</dt><dd>Stories are based on real examples from the instructor-led onboarding session, retold with the persona characters. The five value types come from the same session.</dd>
   </dl></div></details>
 </section>
 
@@ -497,38 +575,53 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
 <section class="screen" id="s4-3" aria-labelledby="s43-title">
   <p class="eyebrow">Section 1 · Discover Copilot · S4.3</p>
   <h1 id="s43-title" tabindex="-1">Safe to experiment: three checks</h1>
-  <p class="lead measure">We want you to experiment with Copilot. These three checks make that safe.</p>
-  <p class="measure">Before you try something new, take ten seconds and ask yourself:</p>
 
-  <table class="checks">
-    <thead><tr><th scope="col"><span class="sr">Icon</span></th><th scope="col">Check</th><th scope="col">Ask yourself</th></tr></thead>
-    <tbody>
-      <tr><td class="check-ico" aria-hidden="true">🛡️</td><td><b>1. Right Copilot</b></td><td>Can I see the green shield? Am I signed in with my work account?</td></tr>
-      <tr><td class="check-ico" aria-hidden="true">📄</td><td><b>2. Right information</b></td><td>Is this information I'm allowed to use for this task?</td></tr>
-      <tr><td class="check-ico" aria-hidden="true">🧭</td><td><b>3. Right judgement</b></td><td>Will I check the answer and make the final decision myself?</td></tr>
-    </tbody>
-  </table>
+  <div class="intro-box">
+    <p class="lead">You only discover what Copilot can do for you by trying it on your own work. So we want you to experiment.</p>
+    <p>You don't need to know every rule to do that safely. Before you try something new, take ten seconds for three quick checks.</p>
+  </div>
+
+  <ol class="check-cards">
+    <li>
+      <svg class="big-check" aria-hidden="true"><use href="#i-check"/></svg>
+      <p class="check-no">Check 1</p>
+      <h3>Right Copilot</h3>
+      <p>Can I see the green shield? Am I signed in with my work account?</p>
+    </li>
+    <li>
+      <svg class="big-check" aria-hidden="true"><use href="#i-check"/></svg>
+      <p class="check-no">Check 2</p>
+      <h3>Right information</h3>
+      <p>Is this information I'm allowed to use for this task?</p>
+    </li>
+    <li>
+      <svg class="big-check" aria-hidden="true"><use href="#i-check"/></svg>
+      <p class="check-no">Check 3</p>
+      <h3>Right judgement</h3>
+      <p>Will I check the answer and make the final decision myself?</p>
+    </li>
+  </ol>
   <p class="callout green measure"><b>Three yeses?</b> Go ahead and try it. <b>Not sure?</b> Check first. <b>A clear no?</b> Choose a different task for your first experiment.</p>
 
-  <details>
-    <summary>Show me the details</summary>
-    <div class="inner measure">
-      <h3><svg width="18" height="18" aria-hidden="true"><use href="#i-shield"/></svg> What the green shield tells you</h3>
-      <p>When you see the shield, enterprise data protection is on. This means:</p>
-      <ul>
-        <li>Your prompts and Copilot's answers aren't used to train the AI model.</li>
-        <li>Your chats stay within your organisation's Microsoft 365 environment.</li>
-        <li>Your chat history is yours alone. Colleagues can't see it.</li>
-      </ul>
-      <p><b>One thing to keep in mind:</b> what you <em>do</em> with Copilot's output isn't private. If you send a Copilot-drafted email to a colleague, that email becomes normal work information that they (and their Copilot) can see.</p>
-      <p><b>No shield?</b> Stop and check that you're signed in with your work account. Copilot is our approved AI tool. Other AI services can expose our data.</p>
-      <p><b>The shield protects your data. It doesn't make Copilot's answers correct.</b> AI can be wrong while sounding completely confident. That's why check 3 matters.</p>
-    </div>
-  </details>
+  <h2><svg class="h-ico" aria-hidden="true"><use href="#i-shield"/></svg> Check 1 up close: what the green shield tells you</h2>
+  <p class="measure">Remember the first gut-feeling question: does Copilot use what you type to train the AI? Here's the full answer. When you see the green shield, enterprise data protection is on. This means:</p>
+  <ul class="measure facts">
+    <li>Your prompts and Copilot's answers <b>aren't used to train the AI</b>.</li>
+    <li>Your chats <b>stay within your organisation's</b> Microsoft 365 environment.</li>
+    <li>Your chat history is <b>yours alone</b>. Colleagues can't see it.</li>
+  </ul>
+  <p class="measure"><b>And here's the catch:</b> this only applies when you're signed in with your work account. <b>No shield?</b> Stop and check your account. Copilot with a personal account, or another AI tool, doesn't give you this protection and can expose your organisation's data.</p>
+  <div class="two-notes">
+    <p><b>What you share is no longer private.</b> If you send a Copilot-drafted email to a colleague, it becomes normal work information that they, and their Copilot, can see. That's why check 2 matters.</p>
+    <p><b>The shield protects your data. It doesn't make Copilot right.</b> AI can be wrong while sounding completely confident. That's why check 3 matters.</p>
+  </div>
+
+  <h2>Try it yourself: is this safe to experiment?</h2>
+  <p class="measure">Two short exercises. First, spot the right Copilot. Then decide which ideas are safe to try.</p>
 
   <div class="activity" data-group="s43-safe">
-    <span class="label">Safe or not?</span>
-    <p class="measure"><b>Look at each screen. Is this a safe Copilot for your work?</b> Tip: look for two things, the green shield and a work account.</p>
+    <span class="label">Exercise 1 of 2 · Is this the right Copilot?</span>
+    <p class="measure">Look at each screen. Would you use it for your work? Tip: look for two things, the green shield and a work account.</p>
     <div class="mock-grid">
       <div class="q" data-q="s43-a" data-correct="safe">
         <figure class="mock" role="group" aria-label="Screen A: Copilot in a web browser, signed in with a work account, green shield visible">
@@ -594,63 +687,64 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
   </div>
 
   <div class="activity" data-group="s43-sort">
-    <span class="label">Scenario</span>
-    <p class="measure"><b>Meet Sanne.</b> Sanne is a project coordinator who has just been given Copilot. She's keen to try it, but she isn't sure what's okay. She's written down six ideas.</p>
-    <p class="measure"><b>Help Sanne sort them:</b> Fine to try, Check first, or Not for this experiment.</p>
+    <span class="label">Exercise 2 of 2 · Which ideas are safe to try?</span>
+    <p class="measure">Emma, Tom, Karin and Sophie have just been given Copilot. Each of them has an idea for a first experiment. For each idea, decide: <b>Fine to try</b>, <b>Check first</b> or <b>Not for this experiment</b>.</p>
 
     <div class="q" data-q="s43-1" data-correct="fine">
-      <p class="prompt">1. “Summarise a 30-page internal policy into plain language so I understand what it means for my work.”</p>
+      <p class="prompt"><span class="who-tag">Karin, quality manager</span>“Compare the new version of our quality procedure with the old one and list what has changed.”</p>
       <div class="opts"><button type="button" class="opt" data-opt="fine">✅ Fine to try</button><button type="button" class="opt" data-opt="check">🟠 Check first</button><button type="button" class="opt" data-opt="no">⛔ Not for this experiment</button></div>
-      <div class="fb" data-for="fine" aria-live="polite">Great first experiment. It's work information she's allowed to read, she's using the right Copilot, and she'll check the summary against the original.</div>
-      <div class="fb" data-for="check" aria-live="polite">No need to wait here. It's an internal document she's already allowed to read. This passes all three checks.</div>
-      <div class="fb" data-for="no" aria-live="polite">This one is actually a great first experiment. Right Copilot, information she's allowed to use, and she'll check the result.</div>
+      <div class="fb" data-for="fine" aria-live="polite">A great first experiment. It's her own team's procedure, she's using the right Copilot, and she'll check each change against both versions.</div>
+      <div class="fb" data-for="check" aria-live="polite">No need to wait. Karin's team owns this procedure, so she's allowed to use it. It passes all three checks.</div>
+      <div class="fb" data-for="no" aria-live="polite">This is actually a strong first experiment: the right Copilot, her own documents, and she'll check the result.</div>
     </div>
     <div class="q" data-q="s43-2" data-correct="fine">
-      <p class="prompt">2. “Rewrite my rather blunt email to a client about a delayed delivery date so it sounds friendly and constructive.”</p>
+      <p class="prompt"><span class="who-tag">Tom, project manager</span>“Turn my rough notes from today's project meeting into a short status update for the team.”</p>
       <div class="opts"><button type="button" class="opt" data-opt="fine">✅ Fine to try</button><button type="button" class="opt" data-opt="check">🟠 Check first</button><button type="button" class="opt" data-opt="no">⛔ Not for this experiment</button></div>
-      <div class="fb" data-for="fine" aria-live="polite">A good low-risk task. Copilot helps with tone, but Sanne reads the email carefully and decides what gets sent.</div>
-      <div class="fb" data-for="check" aria-live="polite">It's her own email in the protected work Copilot, so it's fine to try. The key is that Sanne decides what gets sent.</div>
-      <div class="fb" data-for="no" aria-live="polite">This is fine to try. Copilot only helps with the tone; Sanne still checks the facts and sends it herself.</div>
+      <div class="fb" data-for="fine" aria-live="polite">A good low-risk task. They're his own notes, and Tom reads the update before he sends it.</div>
+      <div class="fb" data-for="check" aria-live="polite">No need to wait. These are Tom's own notes in the protected work Copilot. All three checks pass.</div>
+      <div class="fb" data-for="no" aria-live="polite">This one is fine to try. Copilot only tidies up his notes; Tom checks and sends the update himself.</div>
     </div>
     <div class="q" data-q="s43-3" data-correct="fine">
-      <p class="prompt">3. “Make me a 15-minute-a-day learning plan to get up to speed on a new topic before a project starts.”</p>
+      <p class="prompt"><span class="who-tag">Sophie, junior marketeer</span>“Give me ten ideas for a slogan for our new product campaign.”</p>
       <div class="opts"><button type="button" class="opt" data-opt="fine">✅ Fine to try</button><button type="button" class="opt" data-opt="check">🟠 Check first</button><button type="button" class="opt" data-opt="no">⛔ Not for this experiment</button></div>
-      <div class="fb" data-for="fine" aria-live="polite">Low risk and personally useful. Sanne should still click the links to check they exist and are reliable.</div>
-      <div class="fb" data-for="check" aria-live="polite">There's no sensitive information here, so it's fine to try. She just needs to check the links Copilot suggests.</div>
-      <div class="fb" data-for="no" aria-live="polite">This is a great, low-risk way to learn. It's fine to try, as long as she checks the links.</div>
+      <div class="fb" data-for="fine" aria-live="polite">Low risk and creative. Sophie uses the ideas as a starting point and chooses and polishes the best one herself.</div>
+      <div class="fb" data-for="check" aria-live="polite">There's no sensitive information here, and she's in her work Copilot. It's fine to try.</div>
+      <div class="fb" data-for="no" aria-live="polite">This is a fun, low-risk way to start. It's fine to try, as long as Sophie makes the final choice.</div>
     </div>
     <div class="q" data-q="s43-4" data-correct="check">
-      <p class="prompt">4. “Analyse the open comments from our team survey and find the top three complaints.”</p>
+      <p class="prompt"><span class="who-tag">Emma, HR advisor</span>“Summarise an employee's absence history to prepare for a conversation with their manager.”</p>
       <div class="opts"><button type="button" class="opt" data-opt="fine">✅ Fine to try</button><button type="button" class="opt" data-opt="check">🟠 Check first</button><button type="button" class="opt" data-opt="no">⛔ Not for this experiment</button></div>
-      <div class="fb" data-for="check" aria-live="polite">Copilot is good at finding patterns. But these are colleagues' comments: is Sanne allowed to use them for this purpose? She should check the guidance first and confirm the patterns herself.</div>
-      <div class="fb" data-for="fine" aria-live="polite">Almost. The right Copilot is fine, but these are colleagues' comments. Check 2 (right information) needs a quick check first.</div>
-      <div class="fb" data-for="no" aria-live="polite">It doesn't have to be a no. It's a useful task, but Sanne should first check that she may use colleagues' comments this way.</div>
+      <div class="fb" data-for="fine" aria-live="polite">Almost. The right Copilot is fine, but absence records are sensitive personal data and can include health information. Check 2 needs a quick check first.</div>
+      <div class="fb" data-for="check" aria-live="polite">Right call. Emma may well be allowed to use this, but absence records are sensitive personal data. She should check your organisation's guidance first (check 2).</div>
+      <div class="fb" data-for="no" aria-live="polite">It doesn't have to be a no. HR may be allowed to work with this information, but Emma should check the guidance before she tries it.</div>
     </div>
     <div class="q" data-q="s43-5" data-correct="no">
-      <p class="prompt">5. “Paste a client contract into Copilot on my personal phone account to summarise it quickly on the train.”</p>
+      <p class="prompt"><span class="who-tag">Tom, project manager</span>“Paste a client contract into the Copilot app on my personal phone account, so I can summarise it on the train.”</p>
       <div class="opts"><button type="button" class="opt" data-opt="fine">✅ Fine to try</button><button type="button" class="opt" data-opt="check">🟠 Check first</button><button type="button" class="opt" data-opt="no">⛔ Not for this experiment</button></div>
-      <div class="fb" data-for="no" aria-live="polite">Wrong Copilot. A personal account has no shield, so client information isn't protected. The same task in her work Copilot would be fine.</div>
       <div class="fb" data-for="fine" aria-live="polite">Look at the account: a personal account has no shield, so the client contract isn't protected. This fails check 1.</div>
-      <div class="fb" data-for="check" aria-live="polite">It's a clear no as it stands: a personal account has no shield. In her work Copilot, it would be fine.</div>
+      <div class="fb" data-for="check" aria-live="polite">It's a clear no as it stands, because a personal account has no shield. In his work Copilot, the same task would be fine.</div>
+      <div class="fb" data-for="no" aria-live="polite">Wrong Copilot. A personal account has no shield, so the client's information isn't protected. The same task in his work Copilot would be fine.</div>
     </div>
     <div class="q" data-q="s43-6" data-correct="no">
-      <p class="prompt">6. “Ask Copilot which of two job applicants we should invite for an interview.”</p>
+      <p class="prompt"><span class="who-tag">Emma, HR advisor</span>“Ask Copilot which of two job applicants we should invite for an interview.”</p>
       <div class="opts"><button type="button" class="opt" data-opt="fine">✅ Fine to try</button><button type="button" class="opt" data-opt="check">🟠 Check first</button><button type="button" class="opt" data-opt="no">⛔ Not for this experiment</button></div>
-      <div class="fb" data-for="no" aria-live="polite">Copilot can help you prepare, but decisions about people stay with people. This fails the “right judgement” check.</div>
       <div class="fb" data-for="fine" aria-live="polite">Decisions about people should stay with people. This fails check 3, right judgement.</div>
-      <div class="fb" data-for="check" aria-live="polite">It's a clear no for this experiment: decisions about people stay with people (check 3).</div>
+      <div class="fb" data-for="check" aria-live="polite">It's a clear no for this experiment. Decisions about people stay with people (check 3).</div>
+      <div class="fb" data-for="no" aria-live="polite">Correct. Copilot can help Emma prepare interview questions, but decisions about people stay with people. This fails check 3.</div>
     </div>
     <div class="after" data-after="s43-sort">
-      <div class="callout"><p>Notice the pattern: Copilot itself was rarely the problem. It was about <b>where</b> Sanne used it, <b>what</b> she shared and <b>who</b> made the final decision.</p><p>In the next screen, you'll note one task of your own and check it against these three checks.</p></div>
+      <div class="callout"><p>Notice the pattern: Copilot itself was rarely the problem. It was about <b>where</b> they used it, <b>what</b> they shared and <b>who</b> made the final decision.</p><p>In the next screen, you'll note one task of your own and check it against these three checks.</p></div>
       <div class="pilot">Copilot assists. You stay the pilot.</div>
     </div>
   </div>
 
   <details class="dnotes"><summary>Design notes for the assessor</summary><div class="inner"><dl>
-    <dt>Outcome</dt><dd>ALO-3 (M1-LO3, M1-LO4) · about 4 minutes</dd>
-    <dt>Rationale</dt><dd>One decision framework (three checks) and no comparison with other chatbots (coherence). Varied screens train learners to spot the shield even when the screen looks different (variability). The scenario sort asks learners to apply guidance, not recall it (Merrill application), with explanatory feedback for every option. The shield cue returns in S5.1 and S7 (signalling, spaced retrieval).</dd>
+    <dt>Outcome</dt><dd>ALO-3 (M1-LO3, M1-LO4) · about 5 minutes</dd>
+    <dt>Rationale</dt><dd>One decision framework (three checks) and no comparison with other chatbots. The introduction states the purpose first (we want you to experiment) so the checks feel like permission, not a warning (ARCS confidence). Varied screens train learners to spot the shield even when the screen looks different. The idea sort asks learners to apply the checks, not recall them (Merrill application), with explanatory feedback for every option. The shield cue returns in S5.1 and S7 (spaced retrieval).</dd>
+    <dt>Personas</dt><dd><b>Karin</b> needs detail, clear rules and a predictable structure before she will experiment, so the shield explanation is now visible on the screen instead of hidden behind a button. <b>Emma</b> worries about personal data; the exercise draws a clear line between safe and risky use and gives her a realistic HR example. <b>Tom</b> works on the road and on his phone, so his scenario is the personal phone account, the mistake he is most likely to make. <b>Sophie</b> is comfortable experimenting but still learning professional judgement; her example shows that creative tasks are a safe place to start.</dd>
+    <dt>Mayer</dt><dd><b>Signalling:</b> the same large check mark for each of the three checks makes the “check” concept visible, and the exercises are labelled 1 of 2 and 2 of 2. <b>Spatial contiguity:</b> the shield explanation sits directly under the checks it explains, and feedback appears directly under each answer. <b>Multimedia:</b> mock-up screens combined with short text. <b>Coherence:</b> one framework, no extra rules. <b>Segmenting:</b> concept, then detail, then two practice exercises.</dd>
     <dt>Prototype note</dt><dd>The five screens are simplified mock-ups. In production, they are cropped real screenshots with alt text.</dd>
-    <dt>Design decision</dt><dd>The instructor-led session said “with the shield, your data is safe”. Self-paced learning has no trainer to add nuance, so this screen separates data protection (check 1) from what is appropriate to share (check 2).</dd>
+    <dt>Design decision</dt><dd>The instructor-led session said “with the shield, your data is safe”. Self-paced learning has no trainer to add nuance, so this screen separates data protection (check 1) from what is appropriate to share (check 2) and from whether the answer is correct (check 3).</dd>
   </dl></div></details>
 </section>
 
@@ -1016,10 +1110,13 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
       f.classList.remove("good","bad","mid");
       var old=f.querySelector(".verdict.auto");if(old)old.remove();
       if(on&&correct){
-        var ok=(opt===correct);
-        f.classList.add(ok?"good":"bad");
-        var v=document.createElement("span");v.className="verdict auto";
-        v.textContent=ok?"✅ Correct":"↺ Not quite. Try again or read on";
+        var partial=(q.getAttribute("data-partial")||"").split(","),neutral=(q.getAttribute("data-neutral")||"").split(",");
+        var cls="bad",txt="↺ Not quite. Try again";
+        if(opt===correct){cls="good";txt="✅ Correct";}
+        else if(neutral.indexOf(opt)>-1){cls="mid";txt="Here's the answer";}
+        else if(partial.indexOf(opt)>-1){cls="mid";txt="◐ Partly right";}
+        f.classList.add(cls);
+        var v=document.createElement("span");v.className="verdict auto";v.textContent=txt;
         f.insertBefore(v,f.firstChild);
       }
     });
