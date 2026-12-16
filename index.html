@@ -398,7 +398,7 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
     <div class="progress-label" id="progress-label">0 of 8 screens visited</div>
 
     <div class="nav-sec">
-    <h2><span>Start</span><span class="sec-count" data-sec-count></span></h2>
+    <h2><span>Start</span></h2>
     <ul>
       <li><button class="nav-btn" type="button" data-go="s1"><span class="mark" aria-hidden="true"></span><span class="t">An extra hour a week</span><span class="code">S1</span><span class="sr-only" data-status="s1"></span></button></li>
       <li class="off"><span class="nav-off"><span class="mark" aria-hidden="true"></span><span class="t">What to expect</span><span class="code">S2</span><span class="sr-only">, not in this prototype</span></span></li>
@@ -406,7 +406,7 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
     </ul>
     </div>
     <div class="nav-sec">
-    <h2><span>Section 1 · Discover Copilot</span><span class="sec-count" data-sec-count></span></h2>
+    <h2><span>Section 1 · Discover Copilot</span></h2>
     <ul>
       <li class="off"><span class="nav-off"><span class="mark" aria-hidden="true"></span><span class="t">Everyday AI</span><span class="code">S4.1</span><span class="sr-only">, not in this prototype</span></span></li>
       <li><button class="nav-btn" type="button" data-go="s4-2"><span class="mark" aria-hidden="true"></span><span class="t">Real stories: where's the value?</span><span class="code">S4.2</span><span class="sr-only" data-status="s4-2"></span></button></li>
@@ -416,7 +416,7 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
     </ul>
     </div>
     <div class="nav-sec">
-    <h2><span>Section 2 · Get started</span><span class="sec-count" data-sec-count></span></h2>
+    <h2><span>Section 2 · Get started</span></h2>
     <ul>
       <li><button class="nav-btn" type="button" data-go="s5-1"><span class="mark" aria-hidden="true"></span><span class="t">Open Copilot</span><span class="code">S5.1</span><span class="sr-only" data-status="s5-1"></span></button></li>
       <li><button class="nav-btn" type="button" data-go="s5-2"><span class="mark" aria-hidden="true"></span><span class="t">How to ask</span><span class="code">S5.2</span><span class="sr-only" data-status="s5-2"></span></button></li>
@@ -433,7 +433,7 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
     </ul>
     </div>
     <div class="nav-sec">
-    <h2><span>Close</span><span class="sec-count" data-sec-count></span></h2>
+    <h2><span>Close</span></h2>
     <ul>
       <li class="off"><span class="nav-off"><span class="mark" aria-hidden="true"></span><span class="t">Final check</span><span class="code">S7</span><span class="sr-only">, not in this prototype</span></span></li>
       <li><button class="nav-btn" type="button" data-go="s8"><span class="mark" aria-hidden="true"></span><span class="t">Your next step</span><span class="code">S8</span><span class="sr-only" data-status="s8"></span></button></li>
@@ -1194,12 +1194,7 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
       var st=b.querySelector("[data-status]");
       if(st)st.textContent=id===cur?", you are here":(v?", done":", coming up");
     });
-    document.querySelectorAll(".nav-sec").forEach(function(sec){
-      var c=sec.querySelector("[data-sec-count]");if(!c)return;
-      var bs=sec.querySelectorAll(".nav-btn"),d=0;
-      bs.forEach(function(b){if(visited.indexOf(b.getAttribute("data-go"))>-1)d++;});
-      c.textContent=d+" of "+bs.length;
-    });
+
   }
   function go(id){if(location.hash==="#"+id){show(id,true);}else{location.hash=id;}}
   window.addEventListener("hashchange",function(){show(current(),true);});
