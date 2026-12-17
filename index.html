@@ -149,6 +149,9 @@ ol.legend li{display:flex;gap:.5em;align-items:flex-start}
 .video{background:#263238;color:#fff;border-radius:8px;aspect-ratio:16/8;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.4em;padding:1em;text-align:center}
 .video .play{width:48px;height:48px;border-radius:50%;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:1.2rem}
 .video small{opacity:.85}
+.clip{margin:0}
+.clip video{display:block;width:100%;height:auto;border-radius:8px;background:#263238}
+.clip figcaption{font-size:.9rem;color:#595959;margin-top:.4em}
 .caption-steps{font-size:.9rem}
 ul.checklist{list-style:none;padding:0;margin:.6em 0}
 ul.checklist li{padding:.3em 0}
@@ -835,8 +838,8 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
     <button type="button" class="door" data-show="door-office" aria-pressed="false"><span class="icon" aria-hidden="true">🗂️</span><b>Office apps</b><span class="sub">Word, Excel, Outlook, Teams…</span></button>
   </div>
   <div class="panel" id="door-browser" data-panel-group="doors">
-    <div class="video" role="img" aria-label="Placeholder for a 15 to 20 second silent screen recording: opening Copilot in the browser"><span class="play" aria-hidden="true">▶</span><b>Silent screen recording · 18 s</b><small>Prototype placeholder</small></div>
-    <ol class="caption-steps"><li>Open your browser and go to <a href="https://copilot.microsoft.com" target="_blank" rel="noopener">copilot.microsoft.com</a>.</li><li>Sign in with your work account.</li><li>Look for the protection shield before you type anything.</li></ol>
+    <figure class="clip"><video controls preload="metadata" playsinline muted aria-describedby="door-browser-steps"><source src="365%20Learning%20-%20Open%20Copilot%20in%20browser.mp4" type="video/mp4">Your browser cannot play this video. Follow the steps below instead.</video><figcaption>Silent screen recording: opening Copilot in your browser. The same steps are written out below.</figcaption></figure>
+    <ol class="caption-steps" id="door-browser-steps"><li>Open your browser and go to <a href="https://copilot.microsoft.com" target="_blank" rel="noopener">copilot.microsoft.com</a>.</li><li>Sign in with your work account.</li><li>Look for the protection shield before you type anything.</li></ol>
   </div>
   <div class="panel" id="door-windows" data-panel-group="doors">
     <div class="video" role="img" aria-label="Placeholder for a silent screen recording: opening the Microsoft 365 Copilot app on Windows"><span class="play" aria-hidden="true">▶</span><b>Silent screen recording · 15 s</b><small>Prototype placeholder</small></div>
@@ -1153,7 +1156,13 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
   var visited=JSON.parse(store.get("visited")||"[]");
 
   function current(){var h=(location.hash||"").replace("#","");return ORDER.indexOf(h)>-1?h:ORDER[0];}
+  function pauseHidden(){
+    document.querySelectorAll("video").forEach(function(v){var p=v.closest(".panel");if(!v.paused&&(!p||!p.classList.contains("show")||!v.closest(".screen.active")))v.pause();});
+  }
+  document.addEventListener("click",function(){setTimeout(pauseHidden,0);});
+  window.addEventListener("hashchange",function(){setTimeout(pauseHidden,0);});
   function closeAll(){
+    document.querySelectorAll("video").forEach(function(v){v.pause();});
     document.querySelectorAll("details[open]").forEach(function(d){d.open=false;});
     document.querySelectorAll(".panel.show").forEach(function(p){p.classList.remove("show");});
     document.querySelectorAll("[data-show]").forEach(function(b){if(b.hasAttribute("aria-pressed")||b.classList.contains("door")||b.closest(".opts"))b.setAttribute("aria-pressed","false");});
