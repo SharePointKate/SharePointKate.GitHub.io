@@ -396,7 +396,7 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
 <div class="layout" id="layout">
   <nav class="index hide-off" id="index" aria-label="Course index">
     <div class="course-title">Beyond Prompting: Copilot at Work</div>
-    <div class="course-sub">Awareness &amp; Activation e-learning · about 36 minutes</div>
+    <div class="course-sub">Awareness &amp; Activation e-learning</div>
     <div class="progress" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><span id="progress-fill"></span></div>
     <div class="progress-label" id="progress-label">0 of 8 screens visited</div>
 
@@ -681,7 +681,7 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
   <ul class="measure facts">
     <li>Your prompts and Copilot's answers <b>aren't used to train the AI</b>.</li>
     <li>Your chats <b>stay within your organisation's</b> Microsoft 365 environment.</li>
-    <li>Your chat history and the files you upload to Copilot are <b>yours alone</b>. Colleagues can't see them.</li>
+    <li>Your chat history and the files you upload to Copilot are <b>not shared with colleagues</b>. They do stay your organisation's information, so your organisation's retention, audit and compliance policies still apply to them.</li>
   </ul>
   <p class="callout warn measure"><svg class="h-ico" aria-hidden="true"><use href="#i-warn"/></svg> <b>And here's the catch:</b> these three promises only apply to your organisation's approved Copilot, signed in with your work account. Other AI tools work very differently. For example, what you type may be used to train their model. <b>No shield?</b> Stop and check before you type anything.</p>
 
@@ -818,6 +818,7 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
     <dt>Rationale</dt><dd>One decision framework (three checks) and no comparison with other chatbots. The introduction states the purpose first (we want you to experiment) so the checks feel like permission, not a warning (ARCS confidence). Varied screens train learners to spot the shield even when the screen looks different. The idea sort asks learners to apply the checks, not recall them (Merrill application), with explanatory feedback for every option. The shield cue returns in S5.1 and S7 (spaced retrieval).</dd>
     <dt>Personas</dt><dd><b>Karin</b> needs detail, clear rules and a predictable structure before she will experiment, so the shield explanation is visible on the screen instead of hidden behind a button. <b>Emma</b> worries about personal data; the exercise draws a clear line between safe and risky use and gives her a realistic HR example. <b>Tom</b> works on the road and on his phone and tries out new AI tools, so his scenario is a free AI app on his phone: the mistake he is most likely to make. The feedback makes clear that the phone is not the problem (the Microsoft 365 Copilot mobile app is approved), so learners don't conclude that they can't use Copilot on mobile. <b>Sophie</b> is comfortable experimenting but still learning professional judgement; her example shows that creative tasks are a safe place to start.</dd>
     <dt>Mayer</dt><dd><b>Signalling:</b> the same large check mark for each of the three checks makes the “check” concept visible, and the exercises are labelled 1 of 2 and 2 of 2. <b>Spatial contiguity:</b> the shield explanation sits directly under the checks it explains, and feedback appears directly under each answer. <b>Segmenting (v8):</b> the two warnings about Copilot's output sit between the two exercises, not directly under the shield warning. This avoids two warnings in a row and two exercises in a row: once learners can recognise the approved Copilot (exercise 1), the warnings add what the shield does <em>not</em> promise, just before they judge the ideas in exercise 2. The amber warning style signals them as cautions, not rules. S5.4 can then focus on one thing, the review checklist (coherence). <b>Multimedia:</b> mock-up screens combined with short text. <b>Coherence:</b> one framework, no extra rules. <b>Segmenting:</b> concept, then detail, then practice, with the output warnings between the two exercises.</dd>
+    <dt>Accuracy (v9)</dt><dd>Reviewer feedback: “yours alone” overstated privacy. Chats and uploaded files are not shared with colleagues, but they remain organisational information and fall under the organisation's retention, audit and compliance policies. The promise now says exactly that, so the course does not create a false sense of privacy.</dd>
     <dt>Prototype note</dt><dd>The five screens are simplified mock-ups. In production, they are cropped real screenshots with alt text.</dd>
     <dt>Design decision</dt><dd>The instructor-led session said “with the shield, your data is safe”. Self-paced learning has no trainer to add nuance, so this screen separates data protection (check 1) from what is appropriate to share (check 2) and from whether the task suits AI at all (check 3). Check 3 adds a responsible-AI question (should a human do this?) and a competence question (can I validate the answer?).</dd>
   </dl></div></details>
@@ -828,6 +829,7 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
   <p class="eyebrow">Section 2 · Get started · S5.1</p>
   <h1 id="s51-title" tabindex="-1">Open Copilot and find your way around</h1>
   <p class="lead measure">Time to open Copilot. Your first try doesn't need to be perfect.</p>
+  <p class="callout measure"><b>Your screen may look different.</b> Microsoft updates Copilot often, so buttons can move, change colour or get a new name. By the time you take this course, the recordings and screen images here may no longer match exactly. Don't follow them pixel for pixel: look carefully for the elements themselves, such as the protection shield, your work account and the chat box.</p>
 
   <h2>Four doors to the same Copilot</h2>
   <p class="measure">Choose the door you'll use most. Each one leads to the same Copilot.</p>
@@ -904,6 +906,7 @@ textarea:focus,input[type=text]:focus{border-color:var(--heading)}
     <dt>Rationale</dt><dd>Demonstration, then application (Merrill). Silent recordings avoid narration while learners switch windows. The Work IQ button gets an extra highlight because it doesn't look like a button (signalling). “I'm stuck” starts with the simplest fix, a direct link, and ends with a route to a human.</dd>
     <dt>Personas</dt><dd><b>Emma</b> gets one clear link as the first step when she is stuck, instead of a list of possible causes. <b>Karin</b> needs a predictable path and human support, so the last tip is always “ask a human”. <b>Tom</b> works on his phone, so the mobile app is a full door, not an afterthought. Everyone can tick off the controls in their own Copilot, which suits <b>Sophie</b>'s learning by doing.</dd>
     <dt>Mayer</dt><dd><b>Signalling:</b> numbered markers link the screen image to the legend. <b>Spatial contiguity:</b> each door's steps sit directly under its recording. <b>Segmenting:</b> one door at a time; the other panels stay closed. <b>Coherence:</b> licence details change often, so the screen doesn't explain where to see them; it only tells learners to ask IT.</dd>
+    <dt>Changing interface (v9)</dt><dd>Reviewer feedback: Microsoft changes the Copilot interface often, so recordings and screen images will date. A short notice at the top of the screen tells learners to look for the elements (shield, work account, chat box) rather than match the visuals exactly. This builds a transferable habit instead of dependence on one screenshot, and sets honest expectations, so a mismatch doesn't undermine trust.</dd>
     <dt>Prototype note</dt><dd>The browser recording is produced (silent, 19 s, five captioned steps with zoom and cursor highlights); the Windows, mobile and Office recordings are still placeholders. The annotated screen is a simplified mock-up of the Copilot interface.</dd>
   </dl></div></details>
 </section>
